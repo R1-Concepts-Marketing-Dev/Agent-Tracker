@@ -208,7 +208,7 @@
                 <div class="step-num">1</div>
                 <div class="step-inner">
                   <div class="dot-ring"><div class="dot-core"></div></div>
-                  <div class="step-platform">Dream</div>
+                  <div class="step-platform">Dream (ERP System)</div>
                   <div class="step-role">Inventory System</div>
                 </div>
               </div>
@@ -221,7 +221,7 @@
                 <div class="step-inner">
                   <div class="dot-ring"><div class="dot-core"></div></div>
                   <div class="step-platform">Backorder Report</div>
-                  <div class="step-role">Report</div>
+                  <div class="step-role">Data Processing</div>
                 </div>
               </div>
               <div class="arrow-wrap" id="arrow-1"><div class="arrow-track">
@@ -301,7 +301,7 @@
 
   const STEPS = 3, TRAVEL_MS = 700;
   let current = 0, traveling = false;
-  const stepData = [{"name": "Dream", "role": "Inventory System", "color": "#4B5563", "text": "Dream queries live inventory data for every part on the weekly backorder report, returning current on-hand quantities, on-order status, and in-transit shipment details.", "impact": "Live inventory status is attached to every backordered line item automatically, eliminating the need for a dozen team members to perform independent lookups across the system.", "dataLabel": "Inventory data pulled", "chips": ["On-Hand Qty", "On-Order Status", "In-Transit Info", "Part Numbers", "Expected Arrival", "Source Availability"]}, {"name": "Backorder Report", "role": "Report", "color": "#4B5563", "text": "The weekly backorder report is enriched with the live Dream data, with dead-end parts — those with no on-hand, no order, and no source — automatically flagged for escalation.", "impact": "The team has a single enriched report that tells the full story of every backordered part, removing the guesswork and manual cross-referencing that previously consumed hours of collective time.", "dataLabel": "Report enriched", "chips": ["Enriched Backorder List", "Dead-End Flags", "Status per Line", "Escalation Tags", "Coverage Summary"]}, {"name": "Gmail", "role": "Email", "color": "#EA4335", "text": "Generates and sends draft customer communications for affected orders, pre-written based on each part's specific status — delayed, in transit, no source found — ready for review or auto-send.", "impact": "Customer updates are drafted and distributed in bulk without individual team members writing each message, dramatically reducing response time and ensuring consistent, accurate communication.", "dataLabel": "Email contains", "chips": ["Customer Name", "Order Status", "Part Detail", "ETA if Known", "Dead-End Notice", "Draft Flag"]}];
+  const stepData = [{"name": "Dream (ERP System)", "role": "Inventory System", "color": "#4B5563", "text": "Pulls live inventory status for every part on the weekly backorder report — including on-hand quantities, open purchase orders, and in-transit shipments.", "impact": "Replaces a dozen people independently looking up the same parts in the same system, consolidating hours of redundant manual work into a single automated pull.", "dataLabel": "Inventory data pulled", "chips": ["Part number", "On-hand qty", "On-order qty", "In-transit qty", "Expected arrival date", "Source availability"]}, {"name": "Backorder Report", "role": "Data Processing", "color": "#4B5563", "text": "Enriches each line of the backorder report with the live Dream inventory data, flags parts with no on-hand, on-order, or in-transit stock as dead-end items with no current fulfillment path.", "impact": "Gives the team an immediately actionable report that distinguishes resolvable backorders from true dead-ends, enabling faster prioritization and customer communication decisions.", "dataLabel": "Records updated", "chips": ["Enriched backorder lines", "Dead-end flags", "Fulfillment status", "Priority tier", "Customer order ref"]}, {"name": "Gmail", "role": "Email", "color": "#EA4335", "text": "Generates and sends draft customer communications for flagged backorder items — including estimated availability updates for recoverable parts and dead-end notices for unfulfillable ones.", "impact": "Proactively keeps customers informed without requiring staff to manually draft individual status emails, improving customer experience and freeing the team to focus on exception handling.", "dataLabel": "Email contains", "chips": ["Customer name", "Part number", "Order status", "Estimated availability", "Dead-end notice", "Next steps"]}];
 
   function updatePanel(idx) {
     if (!stepData.length) return;
