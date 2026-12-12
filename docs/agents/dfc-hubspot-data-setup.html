@@ -204,16 +204,16 @@
       
           <div class="workflow-track" id="track">
             
-              <div class="step-box" id="step-0" style="--dot-color:#4B5563;--glow-color:rgba(75,85,99,0.12);" onclick="goToStep(0)">
+              <div class="step-box" id="step-0" style="--dot-color:#2ECC71;--glow-color:rgba(46,204,113,0.12);" onclick="goToStep(0)">
                 <div class="step-num">1</div>
                 <div class="step-inner">
                   <div class="dot-ring"><div class="dot-core"></div></div>
                   <div class="step-platform">Dream ERP</div>
-                  <div class="step-role">ERP Source</div>
+                  <div class="step-role">ERP System</div>
                 </div>
               </div>
               <div class="arrow-wrap" id="arrow-0"><div class="arrow-track">
-                <div class="travel-dot" id="dot-0" style="background:#4B5563;--t-color:#4B5563;"></div>
+                <div class="travel-dot" id="dot-0" style="background:#2ECC71;--t-color:#2ECC71;"></div>
                 <span class="arrow-head">&#8250;</span>
               </div></div>
               <div class="step-box" id="step-1" style="--dot-color:#FF7A59;--glow-color:rgba(255,122,89,0.12);" onclick="goToStep(1)">
@@ -259,7 +259,7 @@
   <div class="card">
     <div class="card-header"><div class="card-label">&#128279; &nbsp;Connections</div></div>
     <div class="card-body">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;"><span style="display:inline-flex;align-items:center;gap:6px;background:#1c2128;border:1px solid #30363d;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:500;color:#c9d1d9;"><span style="width:8px;height:8px;border-radius:50%;background:#4B5563;display:inline-block;"></span>Dream ERP</span><span style="color:#30363d;font-size:16px;padding:0 4px;">&#8594;</span><span style="display:inline-flex;align-items:center;gap:6px;background:#1c2128;border:1px solid #30363d;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:500;color:#c9d1d9;"><span style="width:8px;height:8px;border-radius:50%;background:#FF7A59;display:inline-block;"></span>HubSpot API</span></div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;"><span style="display:inline-flex;align-items:center;gap:6px;background:#1c2128;border:1px solid #30363d;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:500;color:#c9d1d9;"><span style="width:8px;height:8px;border-radius:50%;background:#2ECC71;display:inline-block;"></span>Dream ERP</span><span style="color:#30363d;font-size:16px;padding:0 4px;">&#8594;</span><span style="display:inline-flex;align-items:center;gap:6px;background:#1c2128;border:1px solid #30363d;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:500;color:#c9d1d9;"><span style="width:8px;height:8px;border-radius:50%;background:#FF7A59;display:inline-block;"></span>HubSpot API</span></div>
     </div>
   </div>
 
@@ -289,7 +289,7 @@
 
   const STEPS = 2, TRAVEL_MS = 700;
   let current = 0, traveling = false;
-  const stepData = [{"name": "Dream ERP", "role": "ERP Source", "color": "#4B5563", "text": "Exports customer records including Dream CustomerIDs, contact details, and account attributes needed for CRM mapping.", "impact": "Creates a clean, authoritative data source that ties DFC's sales history directly to marketing contacts for unified automation.", "dataLabel": "Customer records exported", "chips": ["Dream CustomerID", "Contact Name", "Account Type", "Purchase History", "Email Address"]}, {"name": "HubSpot API", "role": "CRM", "color": "#FF7A59", "text": "Matches Dream CustomerIDs to existing HubSpot contacts and writes the CustomerID as a custom property on each matched record.", "impact": "Unlocks ERP-triggered sales automation in HubSpot, enabling workflows to fire based on real purchase behavior and account status.", "dataLabel": "Records updated", "chips": ["CustomerID Mapped", "Custom Property Set", "Match Rate", "Unmatched Flagged", "Workflow-Ready Contacts"]}];
+  const stepData = [{"name": "Dream ERP", "role": "ERP System", "color": "#2ECC71", "text": "Extracts Dream CustomerIDs along with associated contact details, account names, and transaction history for all DFC customers.", "impact": "Creates a clean, structured data export that serves as the source of truth for syncing DFC's existing customer base into HubSpot for sales automation.", "dataLabel": "Data collected", "chips": ["Dream CustomerID", "Contact Name", "Company Name", "Email Address", "Account Status", "Transaction History"]}, {"name": "HubSpot API", "role": "CRM", "color": "#FF7A59", "text": "Maps each Dream CustomerID to the corresponding HubSpot contact record, creating or updating contact properties to enable DFC sales automation workflows.", "impact": "Unifies DFC's ERP and CRM data so that sales automation workflows can trigger accurately based on real customer activity, eliminating manual data entry and mismatched records.", "dataLabel": "Records updated", "chips": ["Dream ID Mapped", "Contact Updated", "Custom Property Set", "Workflow Eligible", "Duplicate Check", "Sync Timestamp"]}];
 
   function updatePanel(idx) {
     if (!stepData.length) return;
