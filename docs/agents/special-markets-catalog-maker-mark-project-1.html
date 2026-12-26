@@ -208,8 +208,8 @@
                 <div class="step-num">1</div>
                 <div class="step-inner">
                   <div class="dot-ring"><div class="dot-core"></div></div>
-                  <div class="step-platform">HubSpot Form</div>
-                  <div class="step-role">CRM</div>
+                  <div class="step-platform">HubSpot</div>
+                  <div class="step-role">CRM / Form</div>
                 </div>
               </div>
               <div class="arrow-wrap" id="arrow-0"><div class="arrow-track">
@@ -220,7 +220,7 @@
                 <div class="step-num">2</div>
                 <div class="step-inner">
                   <div class="dot-ring"><div class="dot-core"></div></div>
-                  <div class="step-platform">Dream (ERP / Catalog)</div>
+                  <div class="step-platform">Dream</div>
                   <div class="step-role">Inventory System</div>
                 </div>
               </div>
@@ -313,7 +313,7 @@
 
   const STEPS = 4, TRAVEL_MS = 700;
   let current = 0, traveling = false;
-  const stepData = [{"name": "HubSpot Form", "role": "CRM", "color": "#FF7A59", "text": "Mark submits a vehicle specification (make, model, year, and relevant attributes) through a HubSpot form, triggering the catalog workflow.", "impact": "Gives Mark a simple, repeatable entry point to request catalog data without needing to access any backend system or involve another team member.", "dataLabel": "Data collected", "chips": ["Make", "Model", "Year", "Submission Timestamp", "Requester Name"]}, {"name": "Dream (ERP / Catalog)", "role": "Inventory System", "color": "#4B5563", "text": "Queries DFC's Dream system using the submitted vehicle spec to retrieve all stocked parts that match, as well as identifying gaps where no inventory exists.", "impact": "Pulls a precise, real-time inventory picture for the target vehicle in seconds rather than requiring a manual catalog search across product lines.", "dataLabel": "Records retrieved", "chips": ["Part Numbers", "In-Stock Items", "Missing Parts", "Part Descriptions", "Vehicle Fitment"]}, {"name": "Claude AI", "role": "AI Model", "color": "#7C3AED", "text": "Structures the Dream inventory data into a clean, formatted layout and generates an Excel-ready output that clearly distinguishes stocked items from inventory gaps.", "impact": "Removes the manual formatting step entirely, producing a professional, decision-ready catalog file that Mark can use or share immediately.", "dataLabel": "Analysis produced", "chips": ["Stocked Parts List", "Missing Parts List", "Formatted Layout", "Vehicle Header", "Gap Summary"]}, {"name": "Gmail", "role": "Email", "color": "#EA4335", "text": "Emails the formatted Excel catalog file directly to Mark with a summary of what DFC stocks and what is missing for the requested vehicle.", "impact": "Delivers the complete catalog output to Mark's inbox automatically, turning a request that might take days into a turnaround measured in minutes.", "dataLabel": "Email contains", "chips": ["Excel Attachment", "Vehicle Spec Summary", "Stocked Count", "Gap Count", "Delivery Timestamp"]}];
+  const stepData = [{"name": "HubSpot", "role": "CRM / Form", "color": "#FF7A59", "text": "Captures Mark's submitted vehicle spec (make, model, year, and other relevant attributes) via a HubSpot form and triggers the downstream workflow.", "impact": "Gives Mark a simple, repeatable submission interface that kicks off the entire catalog process automatically without any back-and-forth or manual hand-off.", "dataLabel": "Data collected", "chips": ["Make", "Model", "Year", "Submission timestamp", "Contact info", "Vehicle spec"]}, {"name": "Dream", "role": "Inventory System", "color": "#4B5563", "text": "Queries DFC's inventory database using the submitted vehicle spec to retrieve all stocked parts and identify gaps where inventory is missing for that fitment.", "impact": "Pulls accurate, real-time inventory data in seconds instead of requiring manual lookups across the catalog, ensuring the output reflects current stock.", "dataLabel": "Inventory data retrieved", "chips": ["Stocked parts", "Part numbers", "Missing fitments", "Inventory status", "Vehicle fitment", "Category breakdown"]}, {"name": "Claude AI", "role": "AI Model", "color": "#7C3AED", "text": "Structures the raw inventory query results into a clean, organized Excel-ready format, labeling stocked items, flagging gaps, and applying consistent formatting logic.", "impact": "Transforms a raw data dump into a polished, decision-ready catalog file without manual spreadsheet work, making the output immediately useful for Mark.", "dataLabel": "Formatted output produced", "chips": ["Stocked items list", "Missing parts flagged", "Formatted rows", "Category labels", "Gap summary"]}, {"name": "Gmail", "role": "Email", "color": "#EA4335", "text": "Emails Mark the completed Excel catalog file as an attachment, along with a brief summary of what DFC stocks and what's missing for the requested vehicle.", "impact": "Delivers the finished catalog directly to Mark's inbox within minutes of his form submission, replacing what would otherwise be a multi-hour manual research task.", "dataLabel": "Email contains", "chips": ["Excel attachment", "Vehicle spec summary", "Stocked parts count", "Missing parts count", "Delivery confirmation"]}];
 
   function updatePanel(idx) {
     if (!stepData.length) return;

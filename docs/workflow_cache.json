@@ -4,56 +4,57 @@
       {
         "platform": "R1 Concepts Website",
         "role": "Content Source",
-        "action": "Scrapes current product listings, promotions, and brake part details from the R1 Concepts website to inform email content.",
-        "impact": "Ensures every marketing email reflects live inventory and current offers, keeping messaging accurate and relevant without manual content gathering.",
+        "action": "Scrapes current product listings, promotions, and brake part details to inform email content.",
+        "impact": "Ensures every email reflects live inventory and accurate product info, eliminating manual content gathering.",
         "dataLabel": "Data collected",
         "chips": [
           "Product Names",
-          "Pricing",
-          "Promotions",
           "Part Numbers",
-          "Category Pages"
+          "Promotions",
+          "Category Pages",
+          "Pricing Info"
         ]
       },
       {
         "platform": "Claude AI",
         "role": "AI Model",
-        "action": "Generates a compelling daily marketing email using scraped R1 product data, including subject line, body copy, and call-to-action.",
-        "impact": "Produces professional, on-brand email content daily at a fraction of the time and cost of a copywriter, enabling consistent audience engagement.",
+        "action": "Generates a compelling daily marketing email using scraped product data and brand tone guidelines.",
+        "impact": "Produces publish-ready email copy in seconds, replacing hours of manual copywriting per campaign.",
         "dataLabel": "Email content generated",
         "chips": [
           "Subject Line",
-          "Body Copy",
+          "Email Body",
           "CTA Text",
           "Product Highlights",
-          "Promotional Angle"
+          "Brand Voice",
+          "HTML Draft"
         ]
       },
       {
-        "platform": "HubSpot",
+        "platform": "HubSpot Marketing",
         "role": "Email Platform",
-        "action": "Publishes and sends the AI-generated email to targeted R1 Concepts contact lists via the HubSpot Marketing Email API.",
-        "impact": "Automates daily email deployment to segmented audiences, driving consistent traffic and conversions without manual scheduling or sending.",
-        "dataLabel": "Email delivered",
+        "action": "Receives the AI-generated email via API, creates the campaign, and sends it to the target contact list.",
+        "impact": "Delivers personalized brake parts marketing to segmented audiences daily with zero manual deployment effort.",
+        "dataLabel": "Email campaign sent",
         "chips": [
           "Contact List",
           "Send Time",
           "Email Template",
-          "Delivery Status",
-          "Campaign Tracking"
+          "Campaign Record",
+          "Delivery Status"
         ]
       }
     ],
     "DFC Email Marketing Agent": [
       {
-        "platform": "Dynamic Friction Company Website",
+        "platform": "DFC Website",
         "role": "Content Source",
-        "action": "Scrapes current DFC product lines, featured parts, and promotional content to use as source material for email generation.",
-        "impact": "Keeps email content grounded in real product data specific to DFC's catalog, ensuring brand accuracy without manual content prep.",
+        "action": "Scrapes Dynamic Friction Company product pages, featured items, and promotional content to source email material.",
+        "impact": "Keeps email content aligned with current DFC catalog without requiring manual input from the marketing team.",
         "dataLabel": "Data collected",
         "chips": [
           "Product Lines",
-          "Part Specs",
+          "Part Numbers",
           "Brand Messaging",
           "Active Promotions",
           "Category Info"
@@ -62,133 +63,139 @@
       {
         "platform": "Claude AI",
         "role": "AI Model",
-        "action": "Generates a daily marketing email tailored to DFC's brand voice, including subject line, promotional body, and product spotlight.",
-        "impact": "Delivers consistent, high-quality email copy every day without copywriter involvement, scaling DFC's outreach with minimal overhead.",
+        "action": "Writes a daily marketing email tailored to DFC's brand voice using the scraped product and promo data.",
+        "impact": "Enables consistent daily email output for DFC without dedicated copywriting resources.",
         "dataLabel": "Email content generated",
         "chips": [
           "Subject Line",
           "Body Copy",
-          "Product Spotlight",
+          "Product Focus",
           "CTA",
+          "HTML Output",
           "Brand Tone"
         ]
       },
       {
-        "platform": "HubSpot",
+        "platform": "HubSpot Marketing",
         "role": "Email Platform",
-        "action": "Sends the AI-drafted email to DFC contact lists using the HubSpot Marketing Email API on a daily schedule.",
-        "impact": "Automates audience engagement for DFC at scale, ensuring no send days are missed and campaign momentum is maintained.",
-        "dataLabel": "Email delivered",
+        "action": "Creates the email campaign in HubSpot and distributes it to the DFC contact list via the Marketing Email API.",
+        "impact": "Automates the full send cycle so DFC contacts receive timely, relevant emails every day without manual scheduling.",
+        "dataLabel": "Email campaign sent",
         "chips": [
-          "Recipient List",
-          "Send Schedule",
-          "Campaign ID",
-          "Delivery Confirmation",
+          "DFC Contact List",
+          "Campaign Name",
+          "Send Timestamp",
+          "Delivery Status",
           "Open Tracking"
         ]
       }
     ],
     "R1 Support Agent": [
       {
-        "platform": "HubSpot",
-        "role": "CRM / Ticketing",
-        "action": "Pulls new and open support tickets from HubSpot, extracting customer issue details, ticket metadata, and conversation history.",
-        "impact": "Gives the AI complete context on each support case instantly, eliminating manual ticket review time for the support team.",
-        "dataLabel": "Tickets retrieved",
+        "platform": "HubSpot CRM",
+        "role": "CRM",
+        "action": "Pulls newly created or updated support tickets from HubSpot, including customer messages and ticket metadata.",
+        "impact": "Gives the AI immediate access to the full ticket context, enabling faster and more accurate responses.",
+        "dataLabel": "Ticket data retrieved",
         "chips": [
           "Ticket ID",
-          "Customer Name",
-          "Issue Description",
+          "Customer Message",
+          "Issue Category",
+          "Contact Record",
           "Ticket Status",
-          "Conversation History"
+          "Submission Time"
         ]
       },
       {
         "platform": "Claude AI",
         "role": "AI Model",
-        "action": "Classifies each ticket by issue type and drafts a personalized, accurate reply using ticket context and DFC product knowledge.",
-        "impact": "Cuts average ticket response drafting time significantly, allowing support agents to review and send replies rather than write them from scratch.",
-        "dataLabel": "Analysis & draft produced",
+        "action": "Classifies the ticket by issue type and drafts a personalized, accurate reply for the support team to review.",
+        "impact": "Cuts ticket triage and response drafting time significantly, letting agents focus on complex escalations.",
+        "dataLabel": "Analysis produced",
         "chips": [
-          "Issue Category",
+          "Issue Classification",
           "Priority Level",
           "Draft Reply",
-          "Recommended Action",
+          "Suggested Resolution",
           "Confidence Score"
         ]
       },
       {
-        "platform": "HubSpot",
-        "role": "CRM / Ticketing",
-        "action": "Posts the classified label and AI-drafted reply back to the HubSpot ticket for the support team to review and send.",
-        "impact": "Keeps all support activity centralized in HubSpot, enabling agents to handle more tickets per day with consistent reply quality.",
+        "platform": "HubSpot CRM",
+        "role": "CRM",
+        "action": "Updates the ticket with the AI-generated classification and draft reply for the support agent to review and send.",
+        "impact": "Keeps all ticket activity centralized in HubSpot so agents can approve and respond in one place with no context switching.",
         "dataLabel": "Records updated",
         "chips": [
           "Ticket Classification",
-          "Draft Reply",
-          "Updated Ticket Status",
-          "Internal Note",
-          "Agent Assignment"
+          "Draft Response",
+          "Agent Assignment",
+          "Ticket Priority",
+          "Updated Status"
         ]
       }
     ],
     "Customer Issues Analyzer": [
       {
-        "platform": "HubSpot",
-        "role": "CRM / Forms",
-        "action": "Pulls all Amazon in-box flyer return and issue form submissions stored in HubSpot, extracting structured response data.",
-        "impact": "Centralizes all customer-reported product issues from Amazon buyers into one retrievable dataset, replacing manual export steps.",
-        "dataLabel": "Form submissions retrieved",
+        "platform": "HubSpot CRM",
+        "role": "CRM",
+        "action": "Pulls form submissions from Amazon in-box flyer return and issue forms collected in HubSpot.",
+        "impact": "Centralizes all customer-reported issues from Amazon packaging into a single retrievable data stream for analysis.",
+        "dataLabel": "Data collected",
         "chips": [
           "Submission Date",
-          "Customer Name",
+          "Order Number",
           "Issue Type",
-          "Order Info",
+          "Customer Name",
+          "Product SKU",
           "Return Reason"
         ]
       },
       {
         "platform": "Google Sheets",
         "role": "Spreadsheet",
-        "action": "Syncs the retrieved form submissions into a structured Google Sheet, organizing rows by issue type, date, and product.",
-        "impact": "Makes customer issue data instantly accessible for analysis and team review, enabling faster identification of recurring product problems.",
+        "action": "Syncs the retrieved HubSpot form submissions into a structured Google Sheet for team review and trend analysis.",
+        "impact": "Makes customer issue data instantly accessible to ops and product teams, enabling faster identification of recurring problems.",
         "dataLabel": "Records updated",
         "chips": [
-          "Issue Category",
-          "Product SKU",
-          "Submission Volume",
+          "Issue Log",
+          "SKU Frequency",
+          "Return Trends",
           "Date Range",
-          "Return Flag"
+          "Issue Categories",
+          "Volume Count"
         ]
       }
     ],
     "DFC Sales Active Customer Alerts": [
       {
-        "platform": "HubSpot",
+        "platform": "HubSpot CRM",
         "role": "CRM",
-        "action": "Monitors HubSpot contact and activity records to detect when DFC customers visit or engage with the R1 Concepts website.",
-        "impact": "Surfaces warm, real-time buying signals that sales reps would otherwise miss, enabling timely outreach when prospects are actively browsing.",
+        "action": "Monitors HubSpot contact activity to detect when DFC customers visit or engage with the R1 Concepts website.",
+        "impact": "Surfaces warm, high-intent sales signals in real time so the sales team can act while customer interest is active.",
         "dataLabel": "Activity detected",
         "chips": [
           "Contact Name",
           "Company",
           "Page Visited",
           "Visit Timestamp",
-          "Engagement Score"
+          "Activity Score",
+          "CRM Record"
         ]
       },
       {
         "platform": "Microsoft Teams",
-        "role": "Collaboration / Alerts",
-        "action": "Sends an instant alert to the DFC sales team via Microsoft Teams and email with the customer's name, activity, and contact details.",
-        "impact": "Gets the right salesperson notified within seconds of a customer signal, dramatically increasing the chance of a timely and successful follow-up.",
-        "dataLabel": "Alert delivered",
+        "role": "Alerting",
+        "action": "Sends an instant alert to the DFC sales team via Teams and email with the customer's activity details and CRM link.",
+        "impact": "Enables sales reps to follow up within minutes of a site visit, dramatically increasing conversion likelihood on warm accounts.",
+        "dataLabel": "Alert sent",
         "chips": [
           "Customer Name",
           "Activity Summary",
-          "Contact Details",
-          "Alert Timestamp",
-          "CRM Link"
+          "CRM Link",
+          "Visit Time",
+          "Sales Rep Tagged",
+          "Email Notification"
         ]
       }
     ],
@@ -196,118 +203,139 @@
       {
         "platform": "TBD",
         "role": "In Development",
-        "action": "This agent is currently in development and connections have not yet been defined.",
-        "impact": "Expected to improve customer self-service and response times for R1 Concepts shoppers once deployed.",
+        "action": "Will serve as a customer-facing AI agent handling inquiries and support for R1 Concepts customers.",
+        "impact": "Expected to reduce inbound support load and improve customer response times once deployed.",
         "dataLabel": "TBD",
         "chips": [
           "In Development",
+          "Customer Facing",
           "R1 Concepts",
-          "Customer-Facing"
+          "AI Agent"
         ]
       }
     ],
     "Cerritos Building Sublet Agent": [
       {
         "platform": "Web Scraping",
-        "role": "Lead Discovery",
-        "action": "Scrapes local business directories and listings daily to identify businesses in the Cerritos area that may need warehouse or office space.",
-        "impact": "Generates a fresh pipeline of warm sublet leads every day without manual prospecting, dramatically reducing business development effort.",
+        "role": "Lead Sourcing",
+        "action": "Scrapes local business directories and listings daily to find companies that may need warehouse or office space near Cerritos.",
+        "impact": "Generates a fresh list of relevant prospects every day without any manual research effort from the team.",
         "dataLabel": "Data collected",
         "chips": [
           "Business Name",
           "Industry",
           "Location",
           "Contact Info",
-          "Business Size"
+          "Business Size",
+          "Space Signals"
         ]
       },
       {
         "platform": "Email Discovery",
-        "role": "Contact Enrichment",
-        "action": "Finds and validates email addresses for decision-makers at each identified target business.",
-        "impact": "Ensures outreach reaches the right person directly, improving email deliverability and response rates for the sublet campaign.",
-        "dataLabel": "Contact data enriched",
+        "role": "Enrichment",
+        "action": "Finds and validates email addresses for decision-makers at the identified target businesses.",
+        "impact": "Ensures outreach reaches the right person directly, increasing the chance of a meaningful reply.",
+        "dataLabel": "Contact enriched",
         "chips": [
-          "Decision-Maker Name",
-          "Email Address",
-          "Title",
-          "Validation Status",
-          "Company Domain"
+          "Contact Email",
+          "Decision Maker",
+          "Verification Status",
+          "Company Domain",
+          "Name Match"
         ]
       },
       {
-        "platform": "HubSpot",
-        "role": "CRM / Email",
-        "action": "Logs each discovered lead in HubSpot and sends a personalized warm intro email pitching the 13140 Midway Place Cerritos sublet opportunity.",
-        "impact": "Automates daily outreach to qualified local prospects, keeping the sublet listing consistently in front of new potential tenants without manual effort.",
-        "dataLabel": "Email delivered",
+        "platform": "HubSpot CRM",
+        "role": "CRM",
+        "action": "Creates or updates contact records in HubSpot and sends a personalized warm intro email pitching the Cerritos sublet opportunity.",
+        "impact": "Runs a fully automated daily outreach loop that fills the pipeline for the sublet without any manual prospecting or emailing.",
+        "dataLabel": "Email sent",
         "chips": [
-          "Lead Record",
-          "Intro Email Sent",
+          "Contact Record",
+          "Intro Email",
           "Property Details",
-          "Contact Created",
-          "Outreach Date"
+          "Sq Footage",
+          "Send Status",
+          "Follow-up Queued"
         ]
       }
     ],
     "R1 DFC Amazon Ads AI": [
       {
-        "platform": "Amazon Ads",
+        "platform": "Amazon Ads API",
         "role": "Ad Platform",
-        "action": "Pulls campaign performance data across R1 and DFC Amazon ad accounts, including spend, impressions, clicks, and conversion metrics.",
-        "impact": "Consolidates cross-brand ad performance into one feed for analysis, eliminating manual reporting pulls across multiple accounts.",
+        "action": "Pulls campaign performance data across R1 and DFC Amazon ad accounts including spend, clicks, and ACOS metrics.",
+        "impact": "Consolidates cross-brand ad data into one feed, enabling unified analysis without manual report exports.",
         "dataLabel": "Data collected",
         "chips": [
           "Campaign Name",
           "Ad Spend",
           "ACOS",
           "Impressions",
-          "Conversions",
+          "Clicks",
           "ROAS"
         ]
       },
       {
         "platform": "Claude AI",
         "role": "AI Model",
-        "action": "Analyzes campaign performance data to identify optimization opportunities such as bid adjustments, budget reallocation, and underperforming keywords.",
-        "impact": "Surfaces actionable ad optimizations at a speed and scale no analyst could match manually, reducing wasted spend and improving campaign ROI.",
+        "action": "Analyzes campaign performance data and generates optimization recommendations including bid adjustments and budget reallocation.",
+        "impact": "Surfaces actionable insights faster than manual analysis, helping reduce wasted ad spend and improve return on ad investment.",
         "dataLabel": "Analysis produced",
         "chips": [
-          "Optimization Recommendations",
-          "Keyword Flags",
+          "Optimization Recs",
           "Bid Suggestions",
           "Budget Shifts",
-          "Performance Trends"
+          "Underperforming ASINs",
+          "Keyword Insights",
+          "Priority Actions"
         ]
       }
     ],
     "Creator Discovery Tool": [
       {
-        "platform": "YouTube / Instagram / DuckDuckGo",
-        "role": "Discovery APIs",
-        "action": "Searches YouTube, Instagram, and the web using target keywords to discover relevant content creators across platforms.",
-        "impact": "Surfaces a broad pool of niche-relevant creators in minutes, replacing hours of manual influencer research across multiple platforms.",
+        "platform": "YouTube API",
+        "role": "Content Platform",
+        "action": "Searches YouTube for creators matching input keywords, retrieving channel data, subscriber counts, and recent content.",
+        "impact": "Discovers relevant creator candidates at scale across YouTube without manual browsing or platform searches.",
         "dataLabel": "Data collected",
         "chips": [
-          "Creator Handle",
-          "Platform",
-          "Content Niche",
+          "Channel Name",
           "Subscriber Count",
-          "Profile URL"
+          "View Count",
+          "Niche Keywords",
+          "Recent Videos",
+          "Channel URL"
+        ]
+      },
+      {
+        "platform": "Instagram Looter API",
+        "role": "Social Platform",
+        "action": "Pulls Instagram profile data for matched creators including follower counts, engagement, and content style.",
+        "impact": "Expands creator profiles beyond YouTube to give a full cross-platform picture of reach and audience.",
+        "dataLabel": "Data collected",
+        "chips": [
+          "Instagram Handle",
+          "Follower Count",
+          "Avg Engagement",
+          "Post Frequency",
+          "Content Theme",
+          "Profile Link"
         ]
       },
       {
         "platform": "Gemini AI",
         "role": "AI Model",
-        "action": "Analyzes each discovered creator's content, audience, and relevance to filter and rank the most suitable matches for the campaign.",
-        "impact": "Narrows a large discovery pool down to high-fit creators quickly, improving the quality of outreach lists and saving significant manual review time.",
+        "action": "Synthesizes multi-platform creator data to identify and rank the most relevant content creators matching the campaign criteria.",
+        "impact": "Reduces creator research time from days to minutes by delivering a curated, keyword-matched shortlist automatically.",
         "dataLabel": "Analysis produced",
         "chips": [
           "Relevance Score",
+          "Creator Shortlist",
+          "Platform Presence",
+          "Niche Match",
           "Audience Fit",
-          "Content Summary",
-          "Engagement Estimate",
-          "Platform Reach"
+          "Contact Info"
         ]
       }
     ],
@@ -315,16 +343,16 @@
       {
         "platform": "Gemini AI",
         "role": "AI Model",
-        "action": "Scores each discovered creator against customizable weighting criteria such as engagement rate, niche fit, audience size, and content quality.",
-        "impact": "Produces a ranked, objective shortlist of creators tailored to campaign priorities, removing guesswork and bias from influencer selection.",
+        "action": "Scores each discovered creator against customizable weighting criteria such as engagement rate, niche relevance, and audience size.",
+        "impact": "Gives marketing teams an objective, data-driven ranking of creators so budget is directed to the highest-potential partnerships.",
         "dataLabel": "Analysis produced",
         "chips": [
           "Qualification Score",
-          "Engagement Rate",
-          "Niche Fit Weight",
-          "Audience Size",
-          "Content Quality Score",
-          "Rank Order"
+          "Engagement Weight",
+          "Relevance Weight",
+          "Audience Size Score",
+          "Brand Fit Rating",
+          "Ranked List"
         ]
       }
     ],
@@ -332,8 +360,8 @@
       {
         "platform": "Google Drive API",
         "role": "Storage",
-        "action": "Retrieves qualified creator lists and previously learned outreach sequences and prompt templates stored in Drive.",
-        "impact": "Ensures every outreach campaign is built on vetted creator data and battle-tested messaging, reducing manual prep time per campaign.",
+        "action": "Retrieves pre-built outreach sequences, prompt templates, and qualified creator lists stored in Drive.",
+        "impact": "Ensures every outreach campaign uses approved messaging frameworks and up-to-date creator targets without manual file hunting.",
         "dataLabel": "Data collected",
         "chips": [
           "Creator List",
@@ -345,29 +373,29 @@
       {
         "platform": "Gemini API",
         "role": "AI Model",
-        "action": "Generates personalized outreach messages for each creator by applying learned sequences and brand-specific prompts to creator profile data.",
-        "impact": "Delivers tailored, high-converting outreach at scale without copywriters drafting individual emails, cutting message production time dramatically.",
-        "dataLabel": "Analysis produced",
+        "action": "Generates personalized outreach emails for each creator by applying learned sequences and brand-specific prompts to creator profile data.",
+        "impact": "Produces tailored, on-brand messages at scale, dramatically reducing the hours a human would spend personalizing individual creator pitches.",
+        "dataLabel": "Email draft produced",
         "chips": [
-          "Personalized Copy",
-          "Creator Name",
-          "Platform Match",
-          "Tone Calibration",
-          "Sequence Step"
+          "Personalized Subject Line",
+          "Creator-Specific Hook",
+          "Campaign Brief",
+          "CTA",
+          "Brand Voice"
         ]
       },
       {
         "platform": "Gmail API",
         "role": "Email",
-        "action": "Sends AI-generated outreach emails to each qualified creator and logs delivery status for tracking.",
-        "impact": "Automates bulk creator contact while maintaining a personal sender identity, enabling teams to reach hundreds of creators without manual sending.",
-        "dataLabel": "Email contains",
+        "action": "Sends AI-generated outreach emails directly to each qualified creator from the brand inbox.",
+        "impact": "Automates high-volume creator prospecting outreach while maintaining authentic, one-to-one email delivery that lands in primary inboxes.",
+        "dataLabel": "Email sent",
         "chips": [
-          "Personalized Message",
-          "Creator Email",
+          "Recipient Creator Email",
+          "Personalized Body",
           "Send Timestamp",
           "Campaign Tag",
-          "Follow-up Flag"
+          "Tracking Status"
         ]
       }
     ],
@@ -375,43 +403,43 @@
       {
         "platform": "Google Drive API",
         "role": "Storage",
-        "action": "Retrieves historical influencer email conversations and negotiation outcomes to inform AI response strategy.",
-        "impact": "Grounds AI responses in real negotiation history, increasing deal close rates by replicating proven conversation patterns.",
+        "action": "Retrieves historical influencer email conversations and negotiation playbooks to inform AI response strategy.",
+        "impact": "Grounds AI replies in real past negotiations so tone, rate ranges, and deal terms stay consistent with what has worked before.",
         "dataLabel": "Data collected",
         "chips": [
-          "Past Conversations",
-          "Negotiation Outcomes",
-          "Rate Benchmarks",
-          "Creator Profiles",
+          "Past Email Threads",
+          "Negotiation Playbooks",
+          "Agreed Rate Ranges",
+          "Creator History",
           "Response Templates"
-        ]
-      },
-      {
-        "platform": "Gemini API",
-        "role": "AI Model",
-        "action": "Analyzes incoming creator replies and generates contextually appropriate negotiation responses based on learned conversation patterns.",
-        "impact": "Keeps negotiations moving without requiring a human to monitor inboxes constantly, compressing deal cycle time significantly.",
-        "dataLabel": "Analysis produced",
-        "chips": [
-          "Reply Intent",
-          "Negotiation Stage",
-          "Suggested Response",
-          "Rate Recommendation",
-          "Sentiment Score"
         ]
       },
       {
         "platform": "Gmail API",
         "role": "Email",
-        "action": "Reads incoming creator reply emails and sends AI-drafted negotiation responses on behalf of the outreach team.",
-        "impact": "Eliminates inbox lag in creator negotiations, ensuring no deal stalls due to delayed human response.",
-        "dataLabel": "Email contains",
+        "action": "Reads incoming creator reply emails and passes conversation context to the AI for response generation.",
+        "impact": "Keeps the full conversation thread in context so the AI never responds out of sequence, preventing costly miscommunication mid-negotiation.",
+        "dataLabel": "Incoming reply captured",
         "chips": [
-          "Creator Reply",
-          "AI Response Draft",
-          "Thread Context",
-          "Negotiation Terms",
-          "Next Step Action"
+          "Creator Reply Text",
+          "Thread History",
+          "Sender Info",
+          "Reply Timestamp",
+          "Subject Line"
+        ]
+      },
+      {
+        "platform": "Gemini API",
+        "role": "AI Model",
+        "action": "Analyzes the creator's reply alongside negotiation history and generates a contextually appropriate response that advances the deal.",
+        "impact": "Keeps negotiations moving around the clock without requiring a human manager to be online, compressing deal cycle time significantly.",
+        "dataLabel": "Negotiation response produced",
+        "chips": [
+          "Negotiation Position",
+          "Counter-Offer Logic",
+          "Tone Match",
+          "Next Step CTA",
+          "Deal Terms Draft"
         ]
       }
     ],
@@ -419,44 +447,43 @@
       {
         "platform": "Google Sheets",
         "role": "Spreadsheet",
-        "action": "Pulls MHM vehicle data and the New Availability Guide, then matches part numbers to generate a formatted load sheet.",
-        "impact": "Eliminates hours of manual VLOOKUP and cross-referencing work, producing an accurate load sheet in seconds every Monday.",
+        "action": "Pulls MHM vehicle data and cross-references it against the New Availability Guide to generate a matched load sheet.",
+        "impact": "Eliminates manual VLOOKUP work and load sheet assembly that previously took hours each Monday morning.",
         "dataLabel": "Data collected",
         "chips": [
-          "MHM Vehicle Data",
+          "MHM Vehicle List",
           "Part Numbers",
           "Availability Status",
           "Load Sheet Rows",
-          "Match Results"
-        ]
-      },
-      {
-        "platform": "Microsoft Teams",
-        "role": "Messaging",
-        "action": "Posts a workflow status notification alerting the team that the load sheet has been generated and the email build is in progress.",
-        "impact": "Keeps stakeholders informed without requiring manual check-ins, improving team visibility into weekly campaign readiness.",
-        "dataLabel": "Notification sent",
-        "chips": [
-          "Workflow Status",
-          "Load Sheet Link",
-          "Campaign Name",
-          "Timestamp",
-          "Team Alert"
+          "Matched SKUs"
         ]
       },
       {
         "platform": "HubSpot API",
-        "role": "CRM",
-        "action": "Creates and sends the Must Have Monday HubSpot email, attaching the generated sales sheet and load sheet to the campaign.",
-        "impact": "Delivers a complete, accurate weekly campaign email to dealers automatically, ensuring consistent Monday send cadence with zero manual email builds.",
-        "dataLabel": "Email contains",
+        "role": "CRM / Email Platform",
+        "action": "Creates and populates a HubSpot email draft with the generated sales sheet and load sheet attached, then sends to the target list.",
+        "impact": "Delivers a fully formatted, accurate Monday email to the sales team and customers on schedule with zero manual assembly or send steps.",
+        "dataLabel": "Email created and sent",
         "chips": [
-          "MHM Email Draft",
-          "Sales Sheet",
-          "Load Sheet",
-          "Vehicle List",
-          "Send Schedule",
-          "Campaign ID"
+          "Email Draft",
+          "Sales Sheet Attachment",
+          "Load Sheet Attachment",
+          "Contact List",
+          "Send Schedule"
+        ]
+      },
+      {
+        "platform": "Microsoft Teams",
+        "role": "Notifications",
+        "action": "Posts a confirmation message to the relevant Teams channel once the HubSpot email has been successfully sent.",
+        "impact": "Gives the marketing and sales team instant visibility that the weekly MHM send completed, removing the need for manual status check-ins.",
+        "dataLabel": "Notification sent",
+        "chips": [
+          "Send Confirmation",
+          "Email Subject",
+          "Recipient Count",
+          "Timestamp",
+          "Error Alerts"
         ]
       }
     ],
@@ -464,31 +491,30 @@
       {
         "platform": "Anthropic API",
         "role": "AI Model",
-        "action": "Analyzes new product launch data and generates compelling First to Market email copy including subject lines, body content, and monthly recap summaries.",
-        "impact": "Produces launch-ready email drafts in minutes rather than hours, allowing marketing to respond to new product drops faster than competitors.",
-        "dataLabel": "Analysis produced",
+        "action": "Generates product launch email copy and monthly recap email content using new product data and brand messaging guidelines.",
+        "impact": "Produces launch-ready email copy in seconds instead of hours, allowing DFC to get First to Market communications out faster than competitors.",
+        "dataLabel": "Email copy produced",
         "chips": [
-          "Email Copy",
-          "Subject Line",
-          "Product Description",
-          "Launch Highlights",
+          "Product Launch Headline",
+          "Feature Highlights",
+          "Sales Sheet Copy",
           "Recap Summary",
           "CTA Text"
         ]
       },
       {
         "platform": "HubSpot API",
-        "role": "CRM",
-        "action": "Creates structured email drafts in HubSpot for each new product launch and monthly recap, attaching sales sheets and staging them for review before send.",
-        "impact": "Keeps every launch email organized inside HubSpot with zero manual draft creation, cutting campaign setup time per launch to near zero.",
-        "dataLabel": "Records updated",
+        "role": "CRM / Email Platform",
+        "action": "Creates structured email drafts in HubSpot using the AI-generated copy, with sales sheets linked and monthly recaps queued for review.",
+        "impact": "Keeps all launch emails organized inside HubSpot's existing workflow so the team can review, approve, and send without switching tools.",
+        "dataLabel": "Draft email created",
         "chips": [
           "Email Draft",
-          "Sales Sheet Attachment",
-          "Product SKU",
-          "Campaign Tag",
-          "Draft Status",
-          "Monthly Recap"
+          "Product Name",
+          "Sales Sheet Link",
+          "Monthly Recap Draft",
+          "Campaign Label",
+          "Approval Status"
         ]
       }
     ],
@@ -497,44 +523,57 @@
         "platform": "HubSpot API",
         "role": "CRM",
         "action": "Pulls lifecycle stage metrics, contact growth, and email performance data for the reporting period.",
-        "impact": "Aggregates CRM performance data automatically, removing the need for manual HubSpot report exports before deck updates.",
+        "impact": "Aggregates CRM performance data instantly, replacing the manual export and copy-paste work that consumed analyst time each month.",
         "dataLabel": "Data collected",
         "chips": [
           "Lifecycle Metrics",
+          "Email Open Rates",
           "Contact Growth",
-          "Email Open Rate",
+          "Revenue Attribution",
+          "Campaign Performance"
+        ]
+      },
+      {
+        "platform": "Attentive",
+        "role": "SMS Platform",
+        "action": "Extracts SMS campaign performance metrics including sends, clicks, revenue, and opt-in growth for the month.",
+        "impact": "Captures SMS channel data automatically so no SMS stats are accidentally missed or manually mis-entered in the deck.",
+        "dataLabel": "SMS metrics collected",
+        "chips": [
+          "SMS Revenue",
           "Click Rate",
-          "Revenue Attribution"
+          "Opt-In Growth",
+          "Sends Volume",
+          "Unsubscribe Rate"
         ]
       },
       {
         "platform": "GA4",
         "role": "Analytics",
-        "action": "Fetches web traffic, conversion, and session data alongside Attentive SMS performance metrics and Search Console keyword rankings.",
-        "impact": "Consolidates multi-platform performance data into one pull, eliminating manual tab-switching and copy-pasting across four tools.",
-        "dataLabel": "Data collected",
+        "action": "Fetches web traffic, session, conversion, and channel performance data for the reporting period.",
+        "impact": "Provides accurate, up-to-date web analytics without requiring someone to log into GA4 and manually pull and format numbers.",
+        "dataLabel": "Web analytics collected",
         "chips": [
           "Sessions",
-          "Conversions",
-          "Organic Rankings",
-          "SMS CTR",
-          "Impressions",
+          "Conversion Rate",
+          "Traffic by Channel",
+          "Revenue",
           "Bounce Rate"
         ]
       },
       {
         "platform": "Google Slides API",
         "role": "Presentation",
-        "action": "Populates slides 48\u201355 of the Marketing Highlights deck with all retrieved metrics, charts, and performance summaries automatically.",
-        "impact": "Delivers a fully updated monthly marketing deck section in minutes, saving hours of manual slide editing and ensuring data accuracy every reporting cycle.",
-        "dataLabel": "Records updated",
+        "action": "Populates slides 48\u201355 of the monthly Marketing Highlights deck with all collected metrics, charts, and formatted data from every source.",
+        "impact": "Delivers a fully updated, presentation-ready deck section in minutes rather than the half-day it previously took to build manually each month.",
+        "dataLabel": "Slides updated",
         "chips": [
-          "Slide 48\u201355 Content",
-          "Metric Values",
-          "Chart Data",
-          "Period Label",
-          "Brand Formatting",
-          "Summary Text"
+          "Lifecycle Slide",
+          "SMS Slide",
+          "SEO Slide",
+          "GA4 Traffic Slide",
+          "KPI Summary",
+          "Formatted Charts"
         ]
       }
     ],
@@ -542,77 +581,77 @@
       {
         "platform": "Google Search Console",
         "role": "SEO Data",
-        "action": "Identifies keyword gaps where competitors rank but R1 Concepts does not, surfacing high-opportunity blog topics.",
-        "impact": "Targets only traffic-driving keyword opportunities, ensuring every blog post produced has measurable organic search upside.",
-        "dataLabel": "Data collected",
+        "action": "Identifies keyword gaps where R1 Concepts has low impressions or rankings compared to competitor content targets.",
+        "impact": "Pinpoints the highest-opportunity SEO topics so every blog produced targets real traffic gaps rather than guesswork.",
+        "dataLabel": "Keyword gap data collected",
         "chips": [
           "Keyword Gaps",
-          "Competitor Rankings",
-          "Search Volume",
           "Impression Data",
-          "Target Queries"
+          "Average Position",
+          "Click-Through Rate",
+          "Competitor Topics"
         ]
       },
       {
         "platform": "Anthropic API",
         "role": "AI Model",
-        "action": "Writes fully optimized SEO blog posts targeting identified keyword gaps, structured for Yoast SEO compliance and search intent.",
-        "impact": "Produces publish-ready, SEO-optimized content at scale without a full-time content writer, compressing content production from days to minutes per article.",
-        "dataLabel": "Analysis produced",
+        "action": "Writes fully optimized SEO blog posts targeting identified keyword gaps using R1 Concepts product and category context.",
+        "impact": "Generates publish-ready, SEO-structured blog content at scale, compressing content production from days per article to minutes.",
+        "dataLabel": "Blog content produced",
         "chips": [
           "Blog Draft",
-          "Target Keyword",
+          "Target Keywords",
           "Meta Description",
           "Header Structure",
-          "Word Count",
-          "Internal Link Suggestions"
+          "Internal Link Suggestions",
+          "Word Count"
         ]
       },
       {
         "platform": "WordPress",
         "role": "CMS",
-        "action": "Publishes the AI-generated blog post to the R1 Concepts WordPress site with Yoast SEO fields populated including focus keyword, meta title, and description.",
-        "impact": "Closes the loop from keyword gap to live indexed content automatically, accelerating the site's ability to capture organic search traffic.",
-        "dataLabel": "Records updated",
+        "action": "Publishes the AI-generated blog post to the R1 Concepts WordPress site with Yoast SEO fields populated including meta title, description, and focus keyword.",
+        "impact": "Completes the full content pipeline from keyword research to live published post without any manual CMS work, accelerating organic growth.",
+        "dataLabel": "Post published",
         "chips": [
-          "Published Post",
+          "Published URL",
           "Yoast SEO Score",
           "Focus Keyword",
           "Meta Title",
-          "Slug",
-          "Publish Timestamp"
+          "Meta Description",
+          "Publish Date"
         ]
       }
     ],
     "Shirly PO Workflow Automation": [
       {
         "platform": "Dream ERP",
-        "role": "ERP",
-        "action": "Exports open vendor purchase order data including line items, due dates, vendor contacts, and outstanding balances.",
-        "impact": "Captures the full PO follow-up workload automatically, replacing manual ERP report pulls that previously required dedicated staff time.",
-        "dataLabel": "Data collected",
+        "role": "ERP System",
+        "action": "Exports open vendor purchase order data including PO numbers, due dates, vendor names, and outstanding quantities.",
+        "impact": "Captures the full vendor PO picture automatically so no overdue orders are missed and follow-up chasing can begin immediately.",
+        "dataLabel": "PO data exported",
         "chips": [
           "PO Numbers",
           "Vendor Names",
           "Due Dates",
-          "Outstanding Amounts",
-          "Line Items",
-          "Order Status"
+          "Outstanding Quantities",
+          "Order Values",
+          "Aging Status"
         ]
       },
       {
         "platform": "HubSpot API",
-        "role": "CRM",
-        "action": "Transforms and uploads the processed PO data into HubSpot, creating or updating vendor contact records and enrolling them in chase email sequences.",
-        "impact": "Triggers vendor follow-up communications automatically without Shirly manually drafting or sending individual chase emails, recovering overdue POs faster.",
-        "dataLabel": "Records updated",
+        "role": "CRM / Email Platform",
+        "action": "Transforms and uploads the PO data into HubSpot, then triggers vendor follow-up chase emails based on overdue status and vendor contact records.",
+        "impact": "Removes the manual effort of formatting PO data and writing individual vendor follow-up emails, ensuring every overdue PO gets chased on time.",
+        "dataLabel": "Records updated and emails triggered",
         "chips": [
-          "Vendor Records",
-          "PO Details",
-          "Chase Sequence Enrollment",
-          "Follow-up Date",
-          "Contact Update",
-          "Workflow Trigger"
+          "Vendor Contact Match",
+          "PO Record Created",
+          "Chase Email Sent",
+          "Overdue Flag",
+          "Follow-Up Date",
+          "Vendor Response Tracking"
         ]
       }
     ],
@@ -620,107 +659,106 @@
       {
         "platform": "Local browser tool (standalone HTML)",
         "role": "Browser Tool",
-        "action": "Accepts MHM vehicle part number inputs directly in the browser and matches them against the embedded New Availability Guide data.",
+        "action": "Accepts MHM vehicle part number inputs and matches them against the embedded New Availability Guide data directly in the browser.",
         "impact": "Gives any team member instant load sheet generation without needing ERP access, spreadsheet skills, or waiting on another department.",
-        "dataLabel": "Data collected",
+        "dataLabel": "Part number matching performed",
         "chips": [
-          "Part Numbers",
-          "Vehicle Names",
-          "Availability Status",
-          "Match Results",
-          "Load Quantities"
+          "Part Numbers Entered",
+          "Availability Match",
+          "Vehicle Name",
+          "Stock Status",
+          "Matched SKUs"
         ]
       },
       {
         "platform": "Local browser tool (standalone HTML)",
         "role": "Browser Tool",
-        "action": "Formats matched results into a DFC-standard load sheet and exports the file as a downloadable Excel spreadsheet.",
+        "action": "Exports the matched and formatted vehicle data as a DFC-standard load sheet Excel file ready for use.",
         "impact": "Produces a correctly formatted, submission-ready load sheet in seconds, eliminating manual Excel formatting and formula errors.",
-        "dataLabel": "Export produced",
+        "dataLabel": "Load sheet exported",
         "chips": [
-          "Formatted Load Sheet",
           "Excel File",
-          "Part Number Rows",
-          "Availability Columns",
-          "DFC Formatting",
+          "Formatted Load Sheet",
+          "Vehicle Part Rows",
+          "DFC Format",
           "Export Timestamp"
         ]
       }
     ],
     "MHM Attentive SMS Automation": [
       {
-        "platform": "Attentive (Chrome automation, no API)",
+        "platform": "Attentive (Chrome automation)",
         "role": "SMS Platform",
-        "action": "Launches a Chrome browser session, logs into Attentive, and navigates to the previous week's MHM SMS campaign to clone it.",
-        "impact": "Removes the need for a team member to manually log in, find, and duplicate last week's campaign, saving repetitive setup time each Monday.",
-        "dataLabel": "Data collected",
+        "action": "Logs into Attentive via Chrome browser automation, locates the previous MHM SMS campaign, and clones it as the new weekly campaign.",
+        "impact": "Removes the repetitive weekly task of manually recreating the MHM campaign from scratch, saving setup time and eliminating structural errors.",
+        "dataLabel": "Campaign cloned",
         "chips": [
-          "Previous Campaign",
-          "Campaign Template",
-          "Audience Segment",
-          "Prior Send Time",
-          "Message Copy"
+          "Previous Campaign ID",
+          "Cloned Campaign",
+          "Vehicle Name Field",
+          "SMS Copy",
+          "Campaign Structure"
         ]
       },
       {
-        "platform": "Attentive (Chrome automation, no API)",
+        "platform": "Attentive (Chrome automation)",
         "role": "SMS Platform",
-        "action": "Updates the cloned campaign with the current week's MHM vehicle name in the message body and sets the new scheduled send time.",
-        "impact": "Delivers a correctly branded, timely MHM SMS campaign every week without human intervention, maintaining consistent customer communication cadence.",
-        "dataLabel": "Records updated",
+        "action": "Updates the cloned campaign with the current week's MHM vehicle name and sets the correct scheduled send time before saving.",
+        "impact": "Ensures every weekly MHM SMS goes out with accurate vehicle details and on-time scheduling without any manual Attentive UI work.",
+        "dataLabel": "Campaign updated and scheduled",
         "chips": [
-          "Vehicle Name",
-          "Updated Message Body",
-          "Scheduled Send Time",
+          "Vehicle Name Updated",
+          "Send Time Set",
           "Campaign Status",
-          "Audience Confirmed"
+          "Audience Segment",
+          "Scheduled Date"
         ]
       }
     ],
     "DFC Sales Analysis & Email Automation": [
       {
         "platform": "Dream ERP",
-        "role": "ERP",
-        "action": "Exports DFC sales transaction data including customer purchase history, order frequency, product categories, and revenue by account.",
-        "impact": "Provides a complete, up-to-date sales dataset that powers every downstream segmentation and campaign decision without manual data pulls.",
-        "dataLabel": "Data collected",
+        "role": "ERP System",
+        "action": "Exports DFC sales transaction data including order history, customer segments, SKU performance, and purchase recency for analysis.",
+        "impact": "Provides a complete, current view of sales activity that powers every downstream segmentation and campaign decision.",
+        "dataLabel": "Sales data exported",
         "chips": [
-          "Sales Transactions",
-          "Customer Accounts",
           "Order History",
-          "Revenue Data",
-          "Product Categories",
-          "Last Purchase Date"
+          "Customer Segments",
+          "SKU Performance",
+          "Purchase Recency",
+          "Revenue by Account",
+          "Lapsed Customers"
         ]
       },
       {
         "platform": "HubSpot API",
-        "role": "CRM",
-        "action": "Segments customers into reorder, cross-sell, and win-back buckets based on purchase recency and frequency, then enrolls each segment in targeted email sequences.",
-        "impact": "Automates personalized outreach to every customer tier simultaneously, driving reorders and recovering lapsed accounts without manual list building or email drafting.",
-        "dataLabel": "Records updated",
+        "role": "CRM / Email Platform",
+        "action": "Segments customers based on sales analysis outputs and triggers targeted email campaigns including reorder reminders, cross-sell offers, and win-back sequences.",
+        "impact": "Automates personalized outreach to the right customer segments at the right time, driving reorders and reactivations without manual campaign builds.",
+        "dataLabel": "Campaigns triggered",
         "chips": [
-          "Customer Segments",
           "Reorder Reminders",
-          "Cross-Sell Campaigns",
-          "Win-Back Sequences",
-          "Contact Enrollment",
-          "Deal Stage"
+          "Cross-Sell Emails",
+          "Win-Back Sequence",
+          "Segment Tags",
+          "Contact Records Updated",
+          "Email Performance"
         ]
       },
       {
         "platform": "Attentive SMS",
         "role": "SMS Platform",
-        "action": "Launches targeted SMS campaigns to high-priority reorder and win-back customer segments identified from the Dream sales analysis.",
-        "impact": "Reaches customers on a high-engagement channel with time-sensitive offers, increasing reorder conversion rates beyond email alone.",
-        "dataLabel": "Email contains",
+        "action": "Sends targeted SMS campaigns to high-priority customer segments identified in the sales analysis, such as lapsed buyers and cross-sell candidates.",
+        "impact": "Reaches customers on a high-engagement channel with relevant offers, increasing reactivation and upsell conversion rates beyond email alone.",
+        "dataLabel": "SMS campaigns sent",
         "chips": [
-          "SMS Message",
-          "Customer Segment",
-          "Personalized Offer",
-          "Product Reference",
-          "Send Schedule",
-          "Campaign Tag"
+          "Lapsed Customer SMS",
+          "Cross-Sell Offer",
+          "Recipient Segment",
+          "SMS Revenue Attributed",
+          "Click Rate",
+          "Opt-Out Tracking"
         ]
       }
     ],
@@ -728,11 +766,11 @@
       {
         "platform": "Microsoft Teams",
         "role": "File Monitor",
-        "action": "Monitors William Nguyen's Teams channel for a newly uploaded Excel file containing the weekly Super Session Saturday content.",
-        "impact": "Eliminates manual file-checking and immediately triggers the email workflow the moment new content is ready, saving 15\u201330 minutes of coordination time.",
+        "action": "Monitors William Nguyen's Teams channel for a newly uploaded Excel file containing the latest Super Session Saturday content.",
+        "impact": "Eliminates manual file-checking and ensures the automation triggers the moment new content is ready, saving hours of coordination overhead each week.",
         "dataLabel": "Data collected",
         "chips": [
-          "Excel File Upload",
+          "New Excel File",
           "Sender: William Nguyen",
           "File Name",
           "Upload Timestamp",
@@ -742,30 +780,29 @@
       {
         "platform": "HubSpot File Manager",
         "role": "Asset Storage",
-        "action": "Uploads the new Excel file to HubSpot File Manager and generates a fresh public download link to replace the previous week's link.",
-        "impact": "Ensures subscribers always receive a live, accurate download link without manual asset management or broken links from prior campaigns.",
+        "action": "Uploads the new Excel file to HubSpot File Manager and generates a fresh public download URL to replace the previous week's link.",
+        "impact": "Ensures subscribers always receive a working, current download link without manual file hosting or URL management.",
         "dataLabel": "Records updated",
         "chips": [
-          "New File URL",
-          "Previous Link Replaced",
-          "File Manager Asset ID",
-          "Public Download Link",
-          "Version Tracked"
+          "File Uploaded",
+          "Download URL",
+          "File Version",
+          "Replace Previous Link",
+          "Public Asset"
         ]
       },
       {
         "platform": "HubSpot API",
         "role": "Email Automation",
-        "action": "Clones the previous week's Super Session Saturday email, swaps in the new download link, and schedules the send for Saturday at 8AM.",
-        "impact": "Delivers a consistently branded weekly email to the full list on schedule with zero manual email-building effort, maintaining engagement cadence reliably.",
+        "action": "Clones the previous week's Super Session Saturday email, swaps in the new download URL, and schedules the email to send at 8AM on Saturday.",
+        "impact": "Delivers a consistently formatted weekly email to the full list with zero manual design or scheduling effort, maintaining brand consistency every week.",
         "dataLabel": "Email contains",
         "chips": [
           "Cloned Template",
-          "Updated Download Link",
-          "Scheduled Send 8AM Sat",
-          "Subject Line",
-          "Contact List",
-          "Campaign Tag"
+          "New Download Link",
+          "Scheduled 8AM Saturday",
+          "Subscriber List",
+          "Send Confirmed"
         ]
       }
     ],
@@ -773,8 +810,8 @@
       {
         "platform": "Anthropic API",
         "role": "AI Model",
-        "action": "Generates fully written, SEO-optimized B2B blog posts targeting DFC's core audiences \u2014 shops, distributors, and fleets \u2014 based on keyword and topic inputs.",
-        "impact": "Produces publish-ready content at scale without a dedicated copywriter, enabling DFC to compete for high-intent search traffic in their industry verticals.",
+        "action": "Generates optimized B2B SEO blog content targeted at shops, distributors, and fleets based on keyword strategies and DFC brand guidelines.",
+        "impact": "Produces publish-ready, search-optimized content at scale without copywriter hours, consistently targeting high-value B2B audience segments.",
         "dataLabel": "Analysis produced",
         "chips": [
           "Target Keywords",
@@ -788,109 +825,108 @@
       {
         "platform": "WordPress",
         "role": "CMS",
-        "action": "Receives the generated blog content and publishes it as a formatted post with proper SEO metadata, categories, and tags applied.",
-        "impact": "Keeps the DFC content calendar consistently populated with indexable, structured posts that build long-term organic search authority.",
+        "action": "Receives the AI-generated blog post and publishes it with proper SEO metadata, categories, and formatting applied.",
+        "impact": "Keeps the DFC content calendar filled with ranking-ready posts, driving organic traffic from shop owners, fleet managers, and distributor buyers.",
         "dataLabel": "Records updated",
         "chips": [
           "Post Published",
-          "SEO Title",
-          "Slug URL",
+          "SEO Metadata",
           "Category Tagged",
-          "Meta Description Set",
+          "Target Audience",
+          "Slug & Title",
           "Publish Timestamp"
         ]
       }
     ],
     "Friction Friday Automation": [
       {
-        "platform": "YouTube + Bing Images + Wikimedia + Wikipedia",
+        "platform": "YouTube + Bing + Wikimedia + Wikipedia",
         "role": "Web Scraper",
-        "action": "Puppeteer scrapes YouTube for existing Friction Friday video references, pulls vehicle images from Bing Images and Wikimedia Commons, and fetches vehicle specs and history from Wikipedia to build a research package for the target vehicle.",
-        "impact": "Eliminates hours of manual research and asset gathering per episode, giving the production workflow a rich, structured brief before a single word is written.",
+        "action": "Scrapes YouTube for existing Friction Friday video references, pulls vehicle images from Bing and Wikimedia, and fetches vehicle specs and history from Wikipedia using Puppeteer.",
+        "impact": "Eliminates hours of manual research and asset hunting by automatically gathering all source material needed to build a complete video package for any vehicle.",
         "dataLabel": "Data collected",
         "chips": [
-          "Year / Make / Model",
-          "Vehicle History",
-          "Reference Videos",
-          "Thumbnail Images",
-          "Wikipedia Specs",
-          "Wikimedia Assets"
+          "Vehicle specs",
+          "Wikipedia summary",
+          "Reference videos",
+          "Stock images",
+          "Wikimedia assets",
+          "Year/make/model"
         ]
       },
       {
         "platform": "Claude API",
         "role": "AI Model",
-        "action": "Receives the scraped research package and generates a complete, structured Friction Friday video script \u2014 including hook, narration segments, and call-to-action \u2014 written in the show's established voice and format.",
-        "impact": "Produces a publish-ready script in seconds that would otherwise take a writer 2\u20134 hours, ensuring consistent tone and format across every episode.",
+        "action": "Takes the scraped vehicle data and generates a fully structured Friction Friday video script including intro, talking points, and outro in the show's established voice and format.",
+        "impact": "Produces a broadcast-ready script in seconds, maintaining consistent tone and format across every episode without any manual writing effort.",
         "dataLabel": "Script produced",
         "chips": [
-          "Video Hook",
-          "Narration Copy",
-          "Segment Structure",
-          "CTA Text",
-          "Vehicle Storyline",
-          "Word Count"
+          "Video script",
+          "Episode structure",
+          "Talking points",
+          "Show format",
+          "Vehicle narrative",
+          "Call to action"
         ]
       },
       {
         "platform": "ElevenLabs",
         "role": "Voice Synthesis",
-        "action": "Converts the Claude-generated script into a studio-quality voiceover audio file using a configured Friction Friday voice profile.",
-        "impact": "Removes the need for a human voice recording session, delivering a consistent, broadcast-quality narration track in under a minute.",
-        "dataLabel": "Audio file produced",
+        "action": "Converts the Claude-generated script into a natural-sounding voiceover audio file using the configured show voice.",
+        "impact": "Delivers a professional-quality voiceover instantly, removing the need for recording sessions or external talent while keeping the audio consistent across episodes.",
+        "dataLabel": "Audio produced",
         "chips": [
-          "MP3 Voiceover",
-          "Voice Profile",
-          "Pacing / Timing",
-          "Script Alignment",
-          "Audio Duration"
+          "Voiceover file",
+          "Audio duration",
+          "Voice profile",
+          "MP3 output",
+          "Narration track"
         ]
       },
       {
-        "platform": "Google Sheets (Apps Script)",
-        "role": "Workflow Output",
-        "action": "Logs the completed video package \u2014 script, voiceover file link, thumbnail asset, and assembled video reference \u2014 into a structured Google Sheet via an Apps Script webhook, making the full deliverable accessible and trackable.",
-        "impact": "Gives the team one centralized place to review, approve, and publish each episode's assets without chasing files across multiple tools.",
+        "platform": "Google Sheets",
+        "role": "Spreadsheet",
+        "action": "Logs the completed video package details via Apps Script webhook, including script, thumbnail path, audio file reference, and assembled video output for tracking and review.",
+        "impact": "Creates a centralized production record for every episode, giving the team a single place to review, approve, and track all generated content before publishing.",
         "dataLabel": "Records updated",
         "chips": [
-          "Script Link",
-          "Voiceover File",
-          "Thumbnail Asset",
-          "Vehicle Entry",
-          "Production Status",
-          "Publish Queue"
+          "Episode log",
+          "Script reference",
+          "Thumbnail path",
+          "Audio file link",
+          "Video status",
+          "Vehicle entry"
         ]
       }
     ],
     "R1 HubSpot Workflow Optimization": [
       {
         "platform": "HubSpot API",
-        "role": "CRM Audit",
-        "action": "Pulls all existing R1 Concepts HubSpot workflows via API and audits enrollment triggers, delays, branch logic, and email performance for the site visit and welcome series flows.",
-        "impact": "Surfaces broken logic, redundant steps, and underperforming sequences so R1's team can prioritize fixes that directly improve lead conversion and onboarding experience.",
+        "role": "CRM",
+        "action": "Audits all existing R1 Concepts HubSpot workflows, identifying gaps, redundancies, and missed triggers across site visit sequences and welcome series.",
+        "impact": "Surfaces workflow inefficiencies that cause leads to fall through the cracks, enabling targeted fixes that improve lead conversion rates.",
         "dataLabel": "Analysis produced",
         "chips": [
-          "Workflow List",
-          "Trigger Conditions",
-          "Enrollment Counts",
-          "Email Open Rates",
-          "Branch Logic",
-          "Delay Settings"
+          "Workflow Audit",
+          "Trigger Gaps",
+          "Enrollment Criteria",
+          "Welcome Series",
+          "Site Visit Triggers",
+          "Optimization Flags"
         ]
       },
       {
         "platform": "HubSpot API",
-        "role": "CRM Automation",
-        "action": "Implements optimized workflow updates \u2014 revised triggers, corrected enrollment filters, and improved email sequences \u2014 directly via API.",
-        "impact": "Activates cleaner, higher-performing automations without requiring manual HubSpot UI edits, reducing errors and cutting implementation time significantly.",
+        "role": "CRM",
+        "action": "Implements optimized workflow logic including corrected site visit triggers, improved enrollment conditions, and refined welcome series timing and messaging.",
+        "impact": "Ensures every qualified lead receives the right message at the right time, increasing engagement and reducing sales team follow-up burden.",
         "dataLabel": "Records updated",
         "chips": [
           "Updated Triggers",
-          "Revised Delays",
-          "New Branch Logic",
           "Welcome Series Fixed",
-          "Enrollment Filters",
-          "Workflow Status"
+          "Enrollment Logic",
+          "Timing Adjusted",
+          "Workflows Activated"
         ]
       }
     ],
@@ -898,31 +934,29 @@
       {
         "platform": "Dream ERP",
         "role": "ERP System",
-        "action": "Exports DFC customer records including Dream CustomerIDs, contact details, purchase history, and account metadata for mapping.",
-        "impact": "Provides the foundational customer dataset needed to unify ERP and CRM records, enabling sales automation workflows to act on accurate, complete customer profiles.",
+        "action": "Extracts Dream CustomerIDs along with associated contact details, purchase history, and account attributes for all relevant DFC customers.",
+        "impact": "Creates a clean, structured data export that enables precise matching between ERP records and CRM contacts, forming the foundation for sales automation.",
         "dataLabel": "Data collected",
         "chips": [
-          "Dream CustomerID",
-          "Contact Name",
-          "Email Address",
+          "CustomerID",
+          "Contact Details",
           "Account Type",
           "Purchase History",
-          "Account Status"
+          "Export Timestamp"
         ]
       },
       {
         "platform": "HubSpot API",
         "role": "CRM",
-        "action": "Matches Dream CustomerIDs to existing HubSpot contacts and writes the CustomerID as a custom property on each matched contact record.",
-        "impact": "Creates a reliable ERP-to-CRM link that powers downstream DFC sales automation workflows with accurate customer identity and segmentation.",
+        "action": "Maps each Dream CustomerID to the corresponding HubSpot contact record, writing the CustomerID as a custom property to link ERP and CRM data.",
+        "impact": "Unlocks ERP-triggered sales automation workflows in HubSpot, ensuring DFC's sales team can act on real purchase behavior and account status in real time.",
         "dataLabel": "Records updated",
         "chips": [
           "CustomerID Mapped",
-          "Contact Record Updated",
           "Custom Property Set",
-          "Match Rate",
-          "Unmatched Flagged",
-          "Sync Timestamp"
+          "Contact Matched",
+          "Workflow Eligible",
+          "Sync Confirmed"
         ]
       }
     ],
@@ -930,14 +964,13 @@
       {
         "platform": "TBD",
         "role": "Planning",
-        "action": "Project is currently in planning stage with connections and workflow steps not yet defined.",
-        "impact": "Early scoping ensures the right tools and data flows are identified before build, reducing rework and accelerating eventual deployment.",
+        "action": "Project is currently in the planning stage with connections and workflow steps not yet defined.",
+        "impact": "Establishing scope and tooling early ensures the build phase moves efficiently once requirements are finalized.",
         "dataLabel": "Data collected",
         "chips": [
           "Planning Stage",
-          "Connections TBD",
-          "Scope Pending",
-          "Requirements Gathering"
+          "Scope TBD",
+          "Connections TBD"
         ]
       }
     ],
@@ -945,61 +978,57 @@
       {
         "platform": "YouTube",
         "role": "Content Source",
-        "action": "Detects the latest R1 Concepts YouTube video and extracts the title, transcript, description, thumbnail, and URL for multi-channel distribution.",
-        "impact": "Triggers the full content and marketing workflow automatically on publish, removing the need for manual handoffs between the video and marketing teams.",
+        "action": "Detects the latest R1 Concepts YouTube video upload and extracts the video title, description, thumbnail, and URL for content repurposing.",
+        "impact": "Triggers the full weekly content workflow automatically the moment a new video is published, removing all manual handoff steps.",
         "dataLabel": "Data collected",
         "chips": [
           "Video URL",
           "Video Title",
-          "Transcript",
+          "Description",
           "Thumbnail",
-          "Publish Timestamp",
-          "Description"
+          "Publish Timestamp"
         ]
       },
       {
         "platform": "WordPress",
         "role": "CMS",
-        "action": "Publishes a blog post derived from the video transcript, embedding the YouTube player and applying SEO metadata for organic discoverability.",
-        "impact": "Compounds the value of each video by capturing search traffic from text-based queries related to the same content topic.",
+        "action": "Publishes a new blog post embedding the R1 YouTube video with SEO-optimized supporting content and metadata.",
+        "impact": "Multiplies the value of each video by capturing search traffic from audiences who discover R1 through Google rather than YouTube.",
         "dataLabel": "Records updated",
         "chips": [
-          "Blog Post Published",
-          "Video Embedded",
-          "SEO Title",
-          "Meta Description",
-          "Slug",
-          "Category Tag"
+          "Blog Post Created",
+          "Embedded Video",
+          "SEO Metadata",
+          "Supporting Copy",
+          "Publish Date"
         ]
       },
       {
         "platform": "HubSpot API",
         "role": "Email Automation",
-        "action": "Builds and sends a weekly branded email to R1's contact list featuring the new YouTube video with a watch CTA and supporting copy.",
-        "impact": "Maintains a consistent weekly touchpoint with R1's audience that drives video views and keeps the brand top-of-mind for customers and prospects.",
+        "action": "Builds and sends a weekly R1 email to subscribers featuring the new video and a link to the full blog post.",
+        "impact": "Keeps the R1 subscriber base engaged with consistent weekly touchpoints, driving repeat site visits and brand recall.",
         "dataLabel": "Email contains",
         "chips": [
           "Video Thumbnail",
-          "Episode Title",
-          "Watch CTA",
-          "Scheduled Send",
-          "Contact List",
-          "UTM Tracked"
+          "Blog Link",
+          "Email Subject",
+          "Subscriber List",
+          "Scheduled Send"
         ]
       },
       {
         "platform": "Attentive SMS",
         "role": "SMS Platform",
-        "action": "Sends a concise SMS to opted-in R1 subscribers with the video title and a direct watch link immediately after publish.",
-        "impact": "Increases video view velocity in the first 24 hours by reaching mobile subscribers directly, boosting YouTube engagement signals.",
-        "dataLabel": "Email contains",
+        "action": "Delivers a weekly SMS to opted-in R1 subscribers with a direct link to the new video or blog post.",
+        "impact": "Captures immediate attention from mobile-first customers, driving higher click-through rates than email alone for time-sensitive content.",
+        "dataLabel": "Data collected",
         "chips": [
-          "SMS Message",
+          "SMS Copy",
           "Video Link",
-          "Subscriber Segment",
-          "Send Time",
-          "Opt-in List",
-          "Click Tracking"
+          "Opted-In List",
+          "Send Timestamp",
+          "Delivery Status"
         ]
       }
     ],
@@ -1007,46 +1036,45 @@
       {
         "platform": "Google Search Console",
         "role": "SEO Data",
-        "action": "Pulls weekly keyword ranking data, impressions, clicks, and average position for all DFC blog URLs published by the SEO blog agent.",
-        "impact": "Gives the DFC team clear visibility into which blog posts are gaining search traction, enabling smarter topic prioritization and faster SEO iteration.",
+        "action": "Pulls weekly keyword rankings, impressions, clicks, and average position data for all DFC blog posts.",
+        "impact": "Provides ground-truth SEO performance data that shows exactly which posts are gaining or losing search visibility week over week.",
         "dataLabel": "Data collected",
         "chips": [
           "Keyword Rankings",
           "Impressions",
           "Click-Through Rate",
           "Avg Position",
-          "URL Performance",
-          "Index Status"
+          "Top Queries"
         ]
       },
       {
         "platform": "GA4",
         "role": "Analytics",
-        "action": "Retrieves session counts, organic traffic, bounce rate, time on page, and conversion events for DFC blog content published during the reporting period.",
-        "impact": "Connects SEO rankings to actual business traffic and engagement, showing whether ranking gains are translating into meaningful site behavior.",
+        "action": "Retrieves weekly blog traffic metrics including sessions, users, engagement rate, and conversion events attributed to organic blog content.",
+        "impact": "Connects SEO performance to actual business outcomes, showing whether blog traffic is translating into leads or sales activity.",
         "dataLabel": "Analysis produced",
         "chips": [
-          "Organic Sessions",
-          "Bounce Rate",
-          "Avg Time on Page",
-          "Conversion Events",
+          "Sessions",
+          "Organic Users",
+          "Engagement Rate",
+          "Conversions",
           "Traffic Source",
-          "New vs Returning"
+          "Top Pages"
         ]
       },
       {
         "platform": "WordPress",
         "role": "CMS",
-        "action": "Pulls post-level metadata including publish dates, word counts, categories, and Yoast SEO scores for all blog agent posts in the reporting window.",
-        "impact": "Ties content output volume and quality scores to performance data, helping assess the efficiency and ROI of the automated blog agent.",
+        "action": "Pulls post-level metadata including publish dates, word counts, categories, and Yoast SEO scores for all active blog posts.",
+        "impact": "Enables efficiency analysis by correlating content attributes with performance, identifying what content types deliver the highest ROI.",
         "dataLabel": "Records updated",
         "chips": [
           "Posts Published",
           "Word Count",
           "Yoast Score",
-          "Publish Date",
           "Category",
-          "Author Tag"
+          "Publish Date",
+          "Author"
         ]
       }
     ],
@@ -1054,46 +1082,43 @@
       {
         "platform": "Google Search Console",
         "role": "SEO Data",
-        "action": "Extracts monthly keyword ranking movements, total impressions, clicks, and position data for all R1 blog agent posts.",
-        "impact": "Provides R1's team with a clear monthly scorecard of SEO progress, making it easy to demonstrate ROI from the automated blogging program.",
+        "action": "Pulls monthly keyword ranking trends, total impressions, and click data for all R1 Concepts blog content.",
+        "impact": "Gives R1 a clear monthly view of SEO momentum, making it easy to report progress to stakeholders and justify content investment.",
         "dataLabel": "Data collected",
         "chips": [
           "Keyword Rankings",
-          "Monthly Impressions",
+          "Impressions",
           "Clicks",
           "Avg Position",
-          "Top Performing URLs",
-          "Index Coverage"
+          "Top Queries"
         ]
       },
       {
         "platform": "GA4",
         "role": "Analytics",
-        "action": "Pulls monthly organic traffic, engagement metrics, and goal completions attributed to R1 blog content to quantify audience impact.",
-        "impact": "Shows how blog-driven traffic contributes to business outcomes like lead form fills or product page visits, connecting content to pipeline.",
+        "action": "Retrieves monthly organic traffic performance for R1 blog pages including sessions, bounce rate, and goal completions.",
+        "impact": "Ties content performance directly to business metrics, showing leadership the tangible impact of the blog program each month.",
         "dataLabel": "Analysis produced",
         "chips": [
-          "Organic Sessions",
+          "Monthly Sessions",
+          "Organic Traffic",
+          "Bounce Rate",
           "Goal Completions",
-          "Engaged Sessions",
-          "Traffic Trend",
-          "Top Blog Pages",
-          "Conversion Rate"
+          "Top Blog Pages"
         ]
       },
       {
         "platform": "WordPress",
         "role": "CMS",
-        "action": "Retrieves post output metrics including total articles published, publishing frequency, and content categories covered during the month.",
-        "impact": "Benchmarks content production velocity over time so stakeholders can evaluate whether output volume matches the content strategy targets.",
+        "action": "Extracts post volume, publishing cadence, and content metadata to assess output efficiency for the reporting period.",
+        "impact": "Benchmarks content production against traffic growth, helping optimize publishing frequency and resource allocation going forward.",
         "dataLabel": "Records updated",
         "chips": [
           "Posts Published",
-          "Publishing Frequency",
-          "Category Breakdown",
-          "Avg Word Count",
-          "Publish Dates",
-          "Draft vs Live"
+          "Publishing Cadence",
+          "Categories",
+          "Word Count",
+          "Publish Dates"
         ]
       }
     ],
@@ -1102,45 +1127,42 @@
         "platform": "Email (Outlook)",
         "role": "Email",
         "action": "Monitors the Outlook inbox for incoming vendor PO invoice PDF attachments and triggers the processing workflow upon detection.",
-        "impact": "Eliminates manual inbox monitoring and immediately routes invoices into the stamping and signing pipeline, reducing processing lag from hours to seconds.",
+        "impact": "Eliminates manual invoice sorting and ensures every incoming vendor invoice is processed immediately without human triage.",
         "dataLabel": "Data collected",
         "chips": [
-          "Sender Email",
-          "Invoice PDF Attached",
-          "Received Timestamp",
+          "Invoice PDF",
           "Vendor Name",
-          "Subject Line",
-          "Attachment Filename"
+          "Email Sender",
+          "Received Timestamp",
+          "Attachment Detected"
         ]
       },
       {
         "platform": "Python",
-        "role": "Automation Engine",
-        "action": "Applies the Harbor Tires stamp image and Richard's signature to the correct fields on each vendor invoice PDF using PDF manipulation logic.",
-        "impact": "Processes and signs invoices in seconds rather than minutes per document, eliminating a repetitive manual task and ensuring consistent stamp placement every time.",
+        "role": "Automation Script",
+        "action": "Passes the invoice PDF through PDF processing tools to programmatically stamp the Harbor Tires company stamp and apply Richard's signature at the correct positions.",
+        "impact": "Processes each invoice in seconds rather than minutes, eliminating the manual print-sign-scan cycle and reducing processing time per invoice dramatically.",
         "dataLabel": "Analysis produced",
         "chips": [
           "Stamp Applied",
-          "Signature Placed",
-          "Page Coordinates",
+          "Signature Applied",
+          "Page Positioning",
           "PDF Modified",
-          "Processing Time",
-          "File Output Name"
+          "Processing Log"
         ]
       },
       {
         "platform": "Email (Outlook)",
         "role": "Email",
-        "action": "Sends the stamped and signed invoice PDF back to the designated recipient or vendor via Outlook as a completed attachment.",
-        "impact": "Closes the loop on vendor invoice processing automatically, ensuring stamped documents are returned promptly without requiring Richard's manual review for routine invoices.",
+        "action": "Sends the completed stamped and signed invoice PDF to the appropriate recipient or saves it to the designated output folder for records.",
+        "impact": "Closes the loop on vendor invoice processing with a fully compliant, signed document delivered or filed automatically, keeping accounts payable moving without delays.",
         "dataLabel": "Email contains",
         "chips": [
-          "Signed PDF Attached",
-          "Recipient Address",
-          "Send Timestamp",
-          "Invoice Reference",
-          "Harbor Tires Stamp",
-          "Completion Status"
+          "Signed PDF",
+          "Stamped Invoice",
+          "Vendor Reference",
+          "Output Delivered",
+          "Completion Timestamp"
         ]
       }
     ],
@@ -1148,74 +1170,74 @@
       {
         "platform": "Google Search Console",
         "role": "Analytics",
-        "action": "Tracks and identifies which DFC prospect pages are being visited and passes that behavioral data into HubSpot.",
-        "impact": "Captures high-intent prospect signals in real time, ensuring no warm lead goes unnoticed based on page behavior.",
+        "action": "Tracks and identifies which DFC prospect pages are being visited and passes that behavioral data into the workflow trigger.",
+        "impact": "Gives the team real-time visibility into prospect interest signals, allowing outreach to be timed precisely when a lead is actively engaged.",
         "dataLabel": "Data collected",
         "chips": [
           "Page URL visited",
           "Visit timestamp",
-          "User session data",
-          "Search query source",
-          "Prospect identifier"
+          "Prospect identity",
+          "Traffic source",
+          "Session activity"
         ]
       },
       {
         "platform": "HubSpot API",
-        "role": "CRM / Workflow",
-        "action": "Triggers one of 6 Phase 1 email workflows based on which specific DFC prospect page was visited, enrolling the contact into the matching sequence.",
-        "impact": "Delivers contextually relevant follow-up emails automatically, increasing engagement rates and reducing manual sales outreach effort across all 6 trigger paths.",
-        "dataLabel": "Email sequence triggered",
+        "role": "CRM / Automation",
+        "action": "Triggers one of 6 Phase 1 workflow sequences based on which specific DFC prospect page was visited, then automatically sends the mapped follow-up email to that contact.",
+        "impact": "Eliminates manual follow-up for every site visit, ensuring every prospect receives a relevant, timely email without any sales rep intervention.",
+        "dataLabel": "Email dispatched",
         "chips": [
           "Trigger page matched",
-          "Contact enrolled",
           "Workflow phase",
-          "Email send time",
-          "Sequence branch",
-          "CRM record updated"
+          "Contact record",
+          "Email template",
+          "Send timestamp",
+          "Enrollment status"
         ]
       }
     ],
     "R1 AI Ticketing Automation": [
       {
-        "platform": "Support Inbox (TBD)",
+        "platform": "Support Inbox",
         "role": "Ticket Source",
-        "action": "Receives incoming customer support requests and queues them for AI classification and response.",
-        "impact": "Centralizes all inbound support volume into a single intake point, enabling consistent handling regardless of ticket volume spikes.",
+        "action": "Receives incoming customer support requests and queues them for AI classification and routing.",
+        "impact": "Centralizes all inbound support volume into a single intake point, ensuring no ticket is missed or delayed in the queue.",
         "dataLabel": "Data collected",
         "chips": [
           "Customer name",
           "Issue description",
-          "Product referenced",
-          "Ticket priority",
-          "Submission timestamp"
+          "Order reference",
+          "Submission time",
+          "Contact channel"
         ]
       },
       {
-        "platform": "AI Model (TBD)",
+        "platform": "AI Model",
         "role": "AI Model",
-        "action": "Classifies the ticket by issue type, generates a draft response or resolution path, and flags tickets requiring human escalation.",
-        "impact": "Dramatically reduces average first-response time and allows support agents to focus only on complex cases that require human judgment.",
+        "action": "Reads each ticket, classifies the issue type, determines urgency, and drafts an appropriate response or routes to the correct team.",
+        "impact": "Drastically reduces first-response time and frees human agents to handle only complex escalations, improving customer satisfaction scores.",
         "dataLabel": "Analysis produced",
         "chips": [
           "Issue category",
+          "Urgency level",
           "Suggested response",
-          "Escalation flag",
-          "Confidence score",
-          "Resolution type"
+          "Routing decision",
+          "Confidence score"
         ]
       },
       {
-        "platform": "Ticketing Platform (TBD)",
-        "role": "CRM / Helpdesk",
-        "action": "Updates the ticket record with the AI-generated response or routes it to the appropriate agent queue based on classification.",
-        "impact": "Ensures every ticket is actioned and tracked, reducing resolution time and improving customer satisfaction scores.",
+        "platform": "Ticketing Platform",
+        "role": "CRM / Support",
+        "action": "Updates the ticket record with the AI classification, logs the drafted response, and either auto-sends or flags for human review based on confidence threshold.",
+        "impact": "Keeps the support queue organized and auditable while accelerating resolution time across all ticket categories.",
         "dataLabel": "Records updated",
         "chips": [
           "Ticket status",
-          "Assigned agent",
-          "Response drafted",
-          "Resolution path",
-          "SLA timer updated"
+          "Response sent",
+          "Agent assigned",
+          "Resolution tag",
+          "Escalation flag"
         ]
       }
     ],
@@ -1223,88 +1245,90 @@
       {
         "platform": "Microsoft Teams",
         "role": "Collaboration",
-        "action": "Receives the new arrivals file from Gerrit Young and triggers the automation pipeline to begin content distribution.",
-        "impact": "Eliminates manual hand-off delays by using an existing communication channel as the workflow trigger, keeping launch timing consistent.",
+        "action": "Receives the new arrivals file from Gerrit Young and triggers the agent to begin the monthly NAG distribution workflow.",
+        "impact": "Creates a reliable, documented handoff point so the campaign launch process starts immediately upon file delivery without manual coordination.",
         "dataLabel": "Data collected",
         "chips": [
-          "New parts list",
-          "File upload",
-          "Sender confirmed",
-          "Trigger activated",
-          "Product metadata"
+          "Parts file",
+          "Sender ID",
+          "Upload timestamp",
+          "Product list",
+          "File format"
         ]
       },
       {
         "platform": "DFC Backend",
-        "role": "Backend / CMS",
-        "action": "Ingests the new arrivals file and updates the DFC product backend with the latest part information.",
-        "impact": "Ensures the website and downstream systems reflect accurate, up-to-date inventory before customer communications go out.",
+        "role": "Product System",
+        "action": "Accepts the uploaded new arrivals file and updates the product catalog so new parts are live and referenceable for the outgoing campaign.",
+        "impact": "Ensures email and SMS recipients land on accurate, live product pages, reducing bounce and support inquiries from broken links.",
         "dataLabel": "Records updated",
         "chips": [
-          "Part numbers added",
+          "SKUs added",
           "Product descriptions",
+          "Pricing data",
           "Inventory status",
-          "Category tags",
-          "Backend sync confirmed"
+          "Page URLs"
         ]
       },
       {
         "platform": "HubSpot",
         "role": "Email Platform",
-        "action": "Clones the existing NAG email template, populates it with the new arrivals content, and schedules it for the monthly send.",
-        "impact": "Saves hours of manual email build time each month while maintaining brand-consistent formatting across every NAG send.",
+        "action": "Clones the existing NAG email template, populates it with the new arrivals content, and schedules the monthly email send to the DFC subscriber list.",
+        "impact": "Removes hours of manual email build time each month while maintaining consistent branding and campaign structure.",
         "dataLabel": "Email contains",
         "chips": [
           "Cloned template",
-          "New parts featured",
-          "Send schedule set",
-          "Audience segment",
-          "CTA links"
+          "New part listings",
+          "Product images",
+          "CTA links",
+          "Scheduled send time",
+          "Audience segment"
         ]
       },
       {
         "platform": "Attentive",
         "role": "SMS Platform",
-        "action": "Clones the NAG SMS template and sends a coordinated text message campaign announcing new parts to subscribed customers.",
-        "impact": "Extends reach beyond email to high-engagement SMS subscribers, maximizing new arrival visibility across both channels simultaneously.",
+        "action": "Clones the NAG SMS template and sends a coordinated text message announcement to DFC's SMS subscriber list aligned with the email send.",
+        "impact": "Maximizes new arrival visibility by reaching customers across two channels simultaneously, increasing click-through and first-day sales lift.",
         "dataLabel": "SMS contains",
         "chips": [
           "SMS copy",
-          "New parts mention",
+          "Product highlights",
           "Short link",
+          "Send timestamp",
           "Subscriber list",
-          "Send timestamp"
+          "Opt-in segment"
         ]
       }
     ],
     "Don Carrier Outreach": [
       {
         "platform": "HubSpot",
-        "role": "CRM / Workflow",
-        "action": "Identifies and enrolls prospective shipping carriers into an outreach sequence, automatically sending RFQ emails with rate and lead time request details.",
-        "impact": "Removes the manual effort of sourcing and contacting new carriers, allowing the logistics team to run a continuous prospecting pipeline with no added headcount.",
-        "dataLabel": "Email contains",
+        "role": "CRM / Automation",
+        "action": "Identifies prospective new shipping carriers in the CRM and automatically sends outreach emails with RFQ details requesting cost and lead time quotes.",
+        "impact": "Scales carrier prospecting without adding headcount, ensuring a consistent pipeline of competitive shipping options is always being evaluated.",
+        "dataLabel": "Email dispatched",
         "chips": [
-          "Carrier contact info",
+          "Carrier contact",
           "RFQ details",
-          "Rate request",
-          "Lead time request",
-          "Outreach sequence stage"
+          "Outreach email",
+          "Send timestamp",
+          "Enrollment trigger"
         ]
       },
       {
         "platform": "HubSpot",
         "role": "CRM / Automation",
-        "action": "Evaluates carrier responses against qualification thresholds \u2014 cost within 5% of current carriers and acceptable lead times \u2014 and auto-qualifies or disqualifies each prospect.",
-        "impact": "Instantly surfaces only viable carrier options for review, eliminating manual comparison work and accelerating the carrier vetting process.",
+        "action": "Receives carrier responses, compares submitted cost and lead time against current carrier benchmarks, and auto-qualifies any carrier within 5% cost and meeting lead time thresholds.",
+        "impact": "Eliminates manual quote comparison work and ensures only genuinely competitive carriers advance, saving the logistics team hours of evaluation per cycle.",
         "dataLabel": "Records updated",
         "chips": [
-          "Quoted rate",
+          "Quoted cost",
+          "Lead time",
           "Cost variance %",
-          "Lead time submitted",
           "Qualification status",
-          "Current carrier benchmark",
-          "Follow-up triggered"
+          "Current benchmark",
+          "Follow-up trigger"
         ]
       }
     ],
@@ -1312,44 +1336,45 @@
       {
         "platform": "Meta / TikTok / Google Ads",
         "role": "Ad Platform",
-        "action": "Pulls current week performance data from all three paid channels including spend, impressions, clicks, and conversions.",
-        "impact": "Consolidates multi-platform data in seconds, replacing what would otherwise be a manual export and merge process across three separate dashboards.",
+        "action": "Pulls current week performance data from all three paid ad platforms including spend, impressions, clicks, and conversions.",
+        "impact": "Consolidates multi-platform data collection into seconds instead of requiring manual exports from three separate dashboards.",
         "dataLabel": "Data collected",
         "chips": [
-          "Weekly spend",
+          "Ad spend",
           "Impressions",
           "Clicks",
           "Conversions",
           "ROAS",
-          "Platform breakdown"
+          "CPC"
         ]
       },
       {
         "platform": "Claude AI",
         "role": "AI Model",
-        "action": "Compares current week metrics against the prior month's average and identifies performance trends, anomalies, and notable shifts by channel.",
-        "impact": "Delivers instant, interpreted analysis rather than raw numbers, enabling faster decision-making without requiring a manual analyst review each week.",
+        "action": "Compares current week metrics against the rolling prior-month average for each channel and generates a plain-English performance summary with notable variances flagged.",
+        "impact": "Turns raw cross-platform numbers into an instant, human-readable checkup that highlights what's working and what needs attention before it becomes a problem.",
         "dataLabel": "Analysis produced",
         "chips": [
           "Week vs. month avg",
-          "Performance delta",
-          "Channel highlights",
-          "Anomalies flagged",
-          "Trend summary"
+          "Channel comparison",
+          "Variance flags",
+          "Performance trends",
+          "Spend efficiency",
+          "Recommended focus"
         ]
       },
       {
         "platform": "Gmail",
         "role": "Email",
-        "action": "Sends the formatted weekly checkup report to the relevant team members with channel-by-channel performance comparisons and key callouts.",
-        "impact": "Keeps the entire media team aligned on paid channel health every week with zero manual reporting effort required.",
+        "action": "Sends the formatted weekly performance checkup report to the media team every week on a consistent schedule.",
+        "impact": "Keeps the full team aligned on paid channel health with zero manual reporting effort, freeing strategists to act on insights rather than compile them.",
         "dataLabel": "Email contains",
         "chips": [
-          "Performance summary",
-          "Channel comparison",
-          "Month avg baseline",
-          "Key takeaways",
-          "Report date"
+          "Channel summaries",
+          "Variance highlights",
+          "Spend totals",
+          "ROAS comparison",
+          "Week-over-month delta"
         ]
       }
     ],
@@ -1357,44 +1382,45 @@
       {
         "platform": "Meta / TikTok / Google Ads",
         "role": "Ad Platform",
-        "action": "Pulls full-month performance data across all paid channels to serve as the raw input for the monthly report.",
-        "impact": "Eliminates manual data exports from multiple platforms, ensuring the monthly report is built on complete and consistent data every time.",
+        "action": "Extracts full-month performance data across all paid channels including creative-level, campaign-level, and account-level metrics.",
+        "impact": "Eliminates the multi-hour manual data pull process at month-end, giving the team clean, complete data instantly.",
         "dataLabel": "Data collected",
         "chips": [
           "Monthly spend",
-          "Total impressions",
-          "Click-through rate",
-          "Conversions",
+          "Campaign results",
+          "Creative performance",
           "ROAS",
-          "Channel split"
+          "Conversion data",
+          "Audience reach"
         ]
       },
       {
         "platform": "Claude AI",
         "role": "AI Model",
-        "action": "Structures and formats the monthly performance data into a slide-ready narrative with channel summaries, key wins, and areas of opportunity.",
-        "impact": "Turns raw ad data into a polished, presentation-ready report in minutes, saving significant time on end-of-month deck preparation.",
+        "action": "Structures and formats the monthly data into slide-ready narratives, key callouts, and performance summaries tailored for the end-of-month presentation format.",
+        "impact": "Cuts report preparation time from several hours to minutes and ensures consistent, professional formatting every month without writer fatigue.",
         "dataLabel": "Analysis produced",
         "chips": [
-          "Slide-ready summary",
-          "Channel performance",
-          "Month-over-month delta",
-          "Key wins",
-          "Opportunities identified"
+          "Slide-ready copy",
+          "Monthly highlights",
+          "Channel breakdown",
+          "Top performers",
+          "MoM comparison",
+          "Exec summary"
         ]
       },
       {
         "platform": "Gmail",
         "role": "Email",
-        "action": "Delivers the completed monthly report to stakeholders formatted and ready for use in end-of-month slide presentations.",
-        "impact": "Ensures decision-makers receive a consistent, professional report on schedule without any manual compilation or formatting work.",
+        "action": "Delivers the completed monthly report to the relevant stakeholders ready for review and insertion into the end-of-month slides.",
+        "impact": "Ensures decision-makers receive a polished, complete report on time every month, improving meeting preparation and strategic alignment.",
         "dataLabel": "Email contains",
         "chips": [
           "Formatted report",
-          "Slide-ready content",
-          "Monthly summary",
-          "Channel breakdown",
-          "Stakeholder distribution"
+          "Channel summaries",
+          "MoM performance",
+          "Slide content",
+          "Key metrics"
         ]
       }
     ],
@@ -1402,43 +1428,43 @@
       {
         "platform": "HubSpot",
         "role": "CRM",
-        "action": "Detects when a contact completes the Amazon flyer warranty form and tags them as a qualified customer in the CRM.",
-        "impact": "Creates a clean, automatically maintained segment of verified Amazon buyers without any manual list management.",
+        "action": "Detects when a contact completes the Amazon flyer warranty registration and tags them in the CRM as a qualified audience member.",
+        "impact": "Creates a high-intent audience segment automatically, capturing customers who have demonstrated purchase and brand engagement without any manual list management.",
         "dataLabel": "Data collected",
         "chips": [
-          "Warranty form completed",
-          "Customer email",
-          "Amazon order signal",
-          "Contact tagged",
-          "Segment updated"
+          "Contact record",
+          "Warranty form completion",
+          "Purchase signal",
+          "Tag applied",
+          "Submission timestamp"
         ]
       },
       {
         "platform": "Claude AI",
         "role": "AI Model",
-        "action": "Validates and normalizes the customer data to ensure it meets Meta's audience matching requirements before syncing.",
-        "impact": "Improves audience match rates on Meta by ensuring clean, properly formatted data reaches the platform every time.",
+        "action": "Validates and normalizes the contact data to ensure it meets Meta's audience matching requirements before syncing.",
+        "impact": "Maximizes audience match rates on Meta by ensuring clean, properly formatted data is passed through, improving ad targeting efficiency.",
         "dataLabel": "Analysis produced",
         "chips": [
-          "Data validated",
-          "Format normalized",
-          "Match readiness score",
-          "Duplicates removed",
-          "Sync payload prepared"
+          "Data validation",
+          "Format normalization",
+          "Match readiness",
+          "Deduplication check",
+          "Sync eligibility"
         ]
       },
       {
         "platform": "Meta",
         "role": "Ad Platform",
-        "action": "Adds the validated customer records to a custom Meta audience, making them targetable for retargeting and lookalike campaigns.",
-        "impact": "Automatically grows a high-intent custom audience of real purchasers, improving ad targeting efficiency and lookalike quality over time.",
+        "action": "Receives the validated customer data and adds them to the designated Custom Audience for retargeting and lookalike campaigns.",
+        "impact": "Turns warranty registrants into a retargetable paid social audience automatically, enabling high-ROI campaigns against proven buyers without manual uploads.",
         "dataLabel": "Records updated",
         "chips": [
-          "Custom audience updated",
-          "Customer matched",
-          "Lookalike seed grown",
-          "Retargeting eligible",
-          "Audience size delta"
+          "Custom audience",
+          "Contacts added",
+          "Match rate",
+          "Audience size",
+          "Lookalike eligible"
         ]
       }
     ],
@@ -1447,43 +1473,44 @@
         "platform": "Meta / TikTok",
         "role": "Ad Platform",
         "action": "Pulls active ad copy, creative details, and performance metrics from all paid social campaigns across both platforms.",
-        "impact": "Gives a complete view of all live ad copy and its performance in one pull, replacing manual platform-by-platform review.",
+        "impact": "Gives the team complete visibility into what copy is live and how it's performing without logging into multiple platforms manually.",
         "dataLabel": "Data collected",
         "chips": [
-          "Ad copy text",
+          "Ad copy",
+          "Headline text",
           "CTR",
-          "ROAS",
-          "Engagement rate",
+          "Conversion rate",
           "Spend",
-          "Ad ID"
+          "Engagement rate"
         ]
       },
       {
         "platform": "Claude AI",
         "role": "AI Model",
-        "action": "Analyzes copy performance against benchmarks, identifies underperforming ads, and generates specific rewrite recommendations for each flagged ad.",
-        "impact": "Provides actionable, copy-level recommendations that would take a human analyst hours to compile, accelerating creative iteration cycles.",
+        "action": "Analyzes copy performance against benchmarks, identifies underperforming ads, and generates specific, actionable rewrite recommendations for each flagged asset.",
+        "impact": "Surfaces copy weaknesses that might otherwise go unnoticed for weeks, enabling faster creative iteration and improved ad performance without subjective guesswork.",
         "dataLabel": "Analysis produced",
         "chips": [
-          "Underperforming ads flagged",
-          "Copy score",
-          "Recommended rewrites",
-          "Performance gap",
+          "Underperforming ads",
+          "Copy critique",
+          "Rewrite suggestions",
+          "Performance benchmark",
+          "Priority ranking",
           "Improvement rationale"
         ]
       },
       {
         "platform": "Gmail",
         "role": "Email",
-        "action": "Sends the audit report with flagged ads and copy recommendations to the paid social team for review and implementation.",
-        "impact": "Keeps the creative team continuously informed on copy performance without requiring manual audits, enabling faster iteration on underperforming ads.",
+        "action": "Sends the full audit report with flagged ads and recommended copy improvements to the paid social team for review and action.",
+        "impact": "Delivers a ready-to-act creative brief directly to the team, compressing the audit-to-revision cycle and keeping ad copy continuously optimized.",
         "dataLabel": "Email contains",
         "chips": [
-          "Flagged ad list",
-          "Rewrite suggestions",
-          "Performance context",
-          "Platform breakdown",
-          "Priority recommendations"
+          "Flagged ads",
+          "Copy recommendations",
+          "Performance data",
+          "Priority list",
+          "Platform breakdown"
         ]
       }
     ],
@@ -1491,43 +1518,43 @@
       {
         "platform": "Asana",
         "role": "Project Management",
-        "action": "Monitors Asana for task updates, new assignments, overdue items, or project status changes that require attention or communication.",
-        "impact": "Keeps the team proactively informed on project status without requiring anyone to manually check Asana for updates.",
+        "action": "Monitors Asana for task updates, new assignments, status changes, or approaching deadlines across connected projects.",
+        "impact": "Keeps the team informed of project changes in real time without requiring anyone to manually check Asana throughout the day.",
         "dataLabel": "Data collected",
         "chips": [
           "Task status",
-          "Due dates",
           "Assignee",
+          "Due date",
           "Project name",
-          "Overdue flags"
+          "Priority level"
         ]
       },
       {
         "platform": "Claude AI",
         "role": "AI Model",
-        "action": "Interprets the Asana task data and composes a clear, human-readable summary or action-required message based on what has changed.",
-        "impact": "Transforms raw project data into meaningful, contextualized communication that is immediately actionable for recipients.",
+        "action": "Interprets the Asana activity and composes a clear, context-aware summary or action-required message based on what changed.",
+        "impact": "Converts raw task data into meaningful, human-readable communication that drives action rather than just logging activity.",
         "dataLabel": "Analysis produced",
         "chips": [
           "Task summary",
-          "Priority items",
-          "Action required",
-          "Deadline callouts",
-          "Status narrative"
+          "Action items",
+          "Urgency flag",
+          "Owner callout",
+          "Context notes"
         ]
       },
       {
         "platform": "Gmail",
         "role": "Email",
-        "action": "Sends the AI-composed summary or alert to the appropriate team members based on task ownership and project relevance.",
-        "impact": "Ensures the right people are notified about the right tasks at the right time, reducing missed deadlines and improving team accountability.",
+        "action": "Sends the summarized Asana update or action prompt to the appropriate team members via email.",
+        "impact": "Ensures critical task updates reach the right people immediately through a channel they already monitor, reducing missed deadlines and miscommunication.",
         "dataLabel": "Email contains",
         "chips": [
           "Task updates",
-          "Action items",
-          "Owner notified",
-          "Due date reminder",
-          "Project context"
+          "Action required",
+          "Project context",
+          "Due dates",
+          "Assignee info"
         ]
       }
     ],
@@ -1535,57 +1562,59 @@
       {
         "platform": "Microsoft Teams",
         "role": "Collaboration",
-        "action": "Captures the transcript or notes from the weekly media meeting as the source input for task extraction.",
-        "impact": "Removes the need for a dedicated note-taker and ensures nothing discussed in the meeting is lost or forgotten before follow-up.",
+        "action": "Captures the transcript or notes from the weekly media meeting as it concludes in Teams.",
+        "impact": "Preserves every discussed task and decision in a structured format immediately after the meeting, eliminating reliance on manual note-taking.",
         "dataLabel": "Data collected",
         "chips": [
           "Meeting transcript",
-          "Action items mentioned",
-          "Owner assignments",
-          "Meeting date",
-          "Topic discussed"
+          "Action items discussed",
+          "Owner mentions",
+          "Deadlines stated",
+          "Meeting date"
         ]
       },
       {
         "platform": "Gmail",
         "role": "Email",
-        "action": "Routes the raw meeting content to Claude via email as the data handoff step in the workflow.",
-        "impact": "Creates a reliable, auditable transfer point between the meeting capture and AI processing steps.",
-        "dataLabel": "Email contains",
+        "action": "Routes the raw meeting notes or transcript to the agent pipeline as the handoff mechanism into Claude for processing.",
+        "impact": "Creates a reliable, traceable transfer point between the meeting capture and the AI processing step.",
+        "dataLabel": "Data collected",
         "chips": [
-          "Raw meeting notes",
-          "Participant list",
-          "Date stamp",
-          "Forwarded content",
-          "Trigger for AI processing"
+          "Raw notes",
+          "Transcript text",
+          "Sender",
+          "Timestamp",
+          "Meeting reference"
         ]
       },
       {
         "platform": "Claude AI",
         "role": "AI Model",
-        "action": "Reads the meeting notes, extracts discrete tasks, assigns context, and formats each item ready for Asana entry.",
-        "impact": "Converts unstructured meeting conversation into clean, structured tasks in seconds, eliminating manual post-meeting admin work.",
+        "action": "Reads the meeting notes, extracts all action items, assigns owners, infers due dates, and structures them into clean Asana-ready tasks.",
+        "impact": "Turns unstructured meeting conversation into organized, assigned tasks in seconds, ensuring nothing discussed is forgotten or left untracked.",
         "dataLabel": "Analysis produced",
         "chips": [
-          "Tasks extracted",
-          "Owner identified",
-          "Due date inferred",
+          "Extracted tasks",
+          "Task owners",
+          "Due dates",
           "Priority level",
-          "Project mapped"
+          "Task descriptions",
+          "Project tags"
         ]
       },
       {
         "platform": "Asana",
         "role": "Project Management",
-        "action": "Creates new tasks in the appropriate Asana projects with assigned owners, due dates, and meeting context automatically populated.",
-        "impact": "Ensures every commitment made in the media meeting becomes a tracked, assigned task within minutes, dramatically improving follow-through accountability.",
+        "action": "Creates new tasks in the appropriate Asana projects with owners, due dates, and descriptions populated directly from the AI-extracted meeting output.",
+        "impact": "Eliminates post-meeting admin work entirely, so the team leaves every media meeting with tasks already live in Asana and accountability established.",
         "dataLabel": "Records updated",
         "chips": [
           "Tasks created",
-          "Assignee set",
-          "Due date added",
+          "Assignees set",
+          "Due dates added",
           "Project assigned",
-          "Meeting notes attached"
+          "Task descriptions",
+          "Meeting source tag"
         ]
       }
     ],
@@ -1593,44 +1622,45 @@
       {
         "platform": "Google Ads",
         "role": "Ad Platform",
-        "action": "Pulls performance data and ad copy from all active search campaigns, isolating underperforming ads based on CTR, Quality Score, conversion rate, or other defined thresholds.",
-        "impact": "Surfaces the exact ads dragging down campaign performance without requiring a manual account audit, cutting review time from hours to seconds.",
+        "action": "Pulls performance data and current ad copy from underperforming search ads, including headlines, descriptions, CTR, conversion rate, and Quality Score.",
+        "impact": "Surfaces the exact ads dragging down campaign performance so the audit is focused only on what needs attention rather than reviewing everything manually.",
         "dataLabel": "Data collected",
         "chips": [
-          "Ad Headlines",
+          "Ad headlines",
           "Descriptions",
           "CTR",
-          "Conversion Rate",
+          "Conversion rate",
           "Quality Score",
-          "Campaign Name"
+          "Ad group"
         ]
       },
       {
         "platform": "Claude AI",
         "role": "AI Model",
-        "action": "Analyzes the underperforming ad copy against best practices and campaign context, then generates specific, actionable rewrite recommendations for each flagged ad.",
-        "impact": "Delivers expert-level copy critique and improved variants instantly, replacing the need for a manual copywriter review cycle on every low-performer.",
+        "action": "Analyzes the underperforming ad copy against performance metrics and generates specific, actionable rewrite recommendations for each flagged ad.",
+        "impact": "Turns raw performance data into prioritized copy recommendations, cutting hours of manual copywriter review into an instant structured audit.",
         "dataLabel": "Analysis produced",
         "chips": [
-          "Flagged Ads",
-          "Weakness Identified",
-          "Recommended Headlines",
-          "Recommended Descriptions",
-          "Improvement Rationale"
+          "Rewrite suggestions",
+          "Performance diagnosis",
+          "Headline variants",
+          "Description edits",
+          "Priority flags",
+          "Reasoning"
         ]
       },
       {
         "platform": "Gmail",
         "role": "Email",
-        "action": "Sends a formatted audit report email containing the flagged ads, their performance metrics, and Claude's rewrite recommendations to the relevant stakeholder.",
-        "impact": "Puts prioritized, actionable copy improvements directly in the team's inbox on a regular cadence, keeping ad performance optimization on the agenda without requiring anyone to log into the platform.",
+        "action": "Sends a formatted audit report email containing flagged ads, their performance issues, and Claude's recommended copy improvements to the appropriate team member.",
+        "impact": "Delivers a ready-to-act report directly to the person responsible, eliminating the need to log into the platform or compile findings manually.",
         "dataLabel": "Email contains",
         "chips": [
-          "Flagged Ad List",
-          "Performance Data",
-          "Rewrite Suggestions",
-          "Campaign Context",
-          "Priority Level"
+          "Flagged ads",
+          "Current copy",
+          "Recommended copy",
+          "Performance data",
+          "Priority ranking"
         ]
       }
     ],
@@ -1638,207 +1668,211 @@
       {
         "platform": "Google Sheets",
         "role": "Spreadsheet",
-        "action": "Reads the raw Agent Tracker sheet, pulling all agent entries, statuses, owners, and progress data accumulated during the week.",
-        "impact": "Centralizes the week's agent development activity into a single structured data pull, eliminating the need for anyone to manually compile a status summary.",
+        "action": "Reads the raw Agent Tracker sheet data, pulling all agent names, statuses, owners, progress notes, and last-updated fields for the current week.",
+        "impact": "Captures the full picture of agent development in one pull, ensuring the weekly update reflects every project without anyone manually compiling status rows.",
         "dataLabel": "Data collected",
         "chips": [
-          "Agent Name",
-          "Owner",
-          "Status",
-          "Connections",
-          "Progress Notes",
-          "Week Ending Date"
+          "Agent names",
+          "Statuses",
+          "Owners",
+          "Progress notes",
+          "Last updated",
+          "Week range"
         ]
       },
       {
         "platform": "Claude AI",
         "role": "AI Model",
-        "action": "Transforms the raw sheet data into a clean, human-readable weekly update \u2014 grouping agents by status, surfacing key milestones, and flagging anything blocked or at risk.",
-        "impact": "Turns a cluttered working spreadsheet into an executive-ready summary in seconds, saving the manual formatting effort and ensuring nothing important gets buried.",
+        "action": "Transforms the raw sheet data into a clean, human-readable weekly update with consistent formatting, plain-English summaries, and logical grouping by status or priority.",
+        "impact": "Saves time spent manually reformatting spreadsheet data for stakeholder communication and ensures every update reads clearly regardless of how the raw data was entered.",
         "dataLabel": "Summary produced",
         "chips": [
-          "Agents Launched",
-          "In Progress",
-          "Blocked Items",
-          "Owner Assignments",
-          "Weekly Highlights"
+          "Formatted summary",
+          "Status groupings",
+          "Plain-English notes",
+          "Weekly highlights",
+          "Agent count"
         ]
       },
       {
         "platform": "Gmail",
         "role": "Email",
-        "action": "Sends the formatted weekly update to the appropriate recipients on a scheduled cadence.",
-        "impact": "Keeps the full team aligned on automation progress without requiring anyone to open the sheet, reducing status-check meetings and follow-up messages.",
+        "action": "Sends the formatted weekly Agent Tracker update to the relevant recipients as a clean, readable email digest.",
+        "impact": "Keeps stakeholders informed on agent progress without requiring anyone to open or interpret the raw spreadsheet, reducing follow-up questions and status meetings.",
         "dataLabel": "Email contains",
         "chips": [
-          "Weekly Summary",
-          "Agent Status List",
-          "Blockers",
-          "Completion Count",
-          "Next Steps"
+          "Weekly summary",
+          "Agent statuses",
+          "Owner assignments",
+          "Progress highlights",
+          "Formatted layout"
         ]
       }
     ],
     "Special Markets Catalog Maker (Mark Project 1)": [
       {
-        "platform": "HubSpot Form",
-        "role": "CRM",
-        "action": "Mark submits a vehicle specification (make, model, year, and relevant attributes) through a HubSpot form, triggering the catalog workflow.",
-        "impact": "Gives Mark a simple, repeatable entry point to request catalog data without needing to access any backend system or involve another team member.",
+        "platform": "HubSpot",
+        "role": "CRM / Form",
+        "action": "Captures Mark's submitted vehicle spec (make, model, year, and other relevant attributes) via a HubSpot form and triggers the downstream workflow.",
+        "impact": "Gives Mark a simple, repeatable submission interface that kicks off the entire catalog process automatically without any back-and-forth or manual hand-off.",
         "dataLabel": "Data collected",
         "chips": [
           "Make",
           "Model",
           "Year",
-          "Submission Timestamp",
-          "Requester Name"
+          "Submission timestamp",
+          "Contact info",
+          "Vehicle spec"
         ]
       },
       {
-        "platform": "Dream (ERP / Catalog)",
+        "platform": "Dream",
         "role": "Inventory System",
-        "action": "Queries DFC's Dream system using the submitted vehicle spec to retrieve all stocked parts that match, as well as identifying gaps where no inventory exists.",
-        "impact": "Pulls a precise, real-time inventory picture for the target vehicle in seconds rather than requiring a manual catalog search across product lines.",
-        "dataLabel": "Records retrieved",
+        "action": "Queries DFC's inventory database using the submitted vehicle spec to retrieve all stocked parts and identify gaps where inventory is missing for that fitment.",
+        "impact": "Pulls accurate, real-time inventory data in seconds instead of requiring manual lookups across the catalog, ensuring the output reflects current stock.",
+        "dataLabel": "Inventory data retrieved",
         "chips": [
-          "Part Numbers",
-          "In-Stock Items",
-          "Missing Parts",
-          "Part Descriptions",
-          "Vehicle Fitment"
+          "Stocked parts",
+          "Part numbers",
+          "Missing fitments",
+          "Inventory status",
+          "Vehicle fitment",
+          "Category breakdown"
         ]
       },
       {
         "platform": "Claude AI",
         "role": "AI Model",
-        "action": "Structures the Dream inventory data into a clean, formatted layout and generates an Excel-ready output that clearly distinguishes stocked items from inventory gaps.",
-        "impact": "Removes the manual formatting step entirely, producing a professional, decision-ready catalog file that Mark can use or share immediately.",
-        "dataLabel": "Analysis produced",
+        "action": "Structures the raw inventory query results into a clean, organized Excel-ready format, labeling stocked items, flagging gaps, and applying consistent formatting logic.",
+        "impact": "Transforms a raw data dump into a polished, decision-ready catalog file without manual spreadsheet work, making the output immediately useful for Mark.",
+        "dataLabel": "Formatted output produced",
         "chips": [
-          "Stocked Parts List",
-          "Missing Parts List",
-          "Formatted Layout",
-          "Vehicle Header",
-          "Gap Summary"
+          "Stocked items list",
+          "Missing parts flagged",
+          "Formatted rows",
+          "Category labels",
+          "Gap summary"
         ]
       },
       {
         "platform": "Gmail",
         "role": "Email",
-        "action": "Emails the formatted Excel catalog file directly to Mark with a summary of what DFC stocks and what is missing for the requested vehicle.",
-        "impact": "Delivers the complete catalog output to Mark's inbox automatically, turning a request that might take days into a turnaround measured in minutes.",
+        "action": "Emails Mark the completed Excel catalog file as an attachment, along with a brief summary of what DFC stocks and what's missing for the requested vehicle.",
+        "impact": "Delivers the finished catalog directly to Mark's inbox within minutes of his form submission, replacing what would otherwise be a multi-hour manual research task.",
         "dataLabel": "Email contains",
         "chips": [
-          "Excel Attachment",
-          "Vehicle Spec Summary",
-          "Stocked Count",
-          "Gap Count",
-          "Delivery Timestamp"
+          "Excel attachment",
+          "Vehicle spec summary",
+          "Stocked parts count",
+          "Missing parts count",
+          "Delivery confirmation"
         ]
       }
     ],
     "Order Status Tracker (Mark Project 2)": [
       {
-        "platform": "Dream (ERP)",
+        "platform": "Dream",
         "role": "Inventory System",
-        "action": "Pulls live inventory status for every part on the weekly backorder report, returning on-hand quantities, on-order purchase orders, and in-transit shipment data.",
-        "impact": "Replaces a dozen people doing independent manual lookups with a single automated pull, reclaiming hours of labor every week and eliminating inconsistent data.",
-        "dataLabel": "Data collected",
+        "action": "Queries live inventory data for every part on the weekly backorder report, returning on-hand quantity, on-order status, and in-transit details for each line item.",
+        "impact": "Replaces a dozen people doing independent manual lookups with a single automated pull, ensuring every status is current and consistent across the entire report.",
+        "dataLabel": "Inventory data retrieved",
         "chips": [
-          "Part Numbers",
-          "On-Hand Qty",
-          "On-Order Qty",
-          "In-Transit Status",
-          "Expected Date",
-          "Source Availability"
+          "On-hand qty",
+          "On-order status",
+          "In-transit items",
+          "Part numbers",
+          "Expected dates",
+          "Dead-end flags"
         ]
       },
       {
         "platform": "Backorder Report",
-        "role": "Spreadsheet",
-        "action": "Enriches the existing backorder report with the live Dream data, flagging parts that have no on-hand, on-order, or in-transit source as dead-end items requiring escalation.",
-        "impact": "Gives the team an instantly prioritized, enriched report that separates resolvable backorders from true dead-ends, allowing faster and smarter customer communication decisions.",
+        "role": "Report / Spreadsheet",
+        "action": "Enriches each line of the backorder report with the live inventory statuses from Dream, flags parts with no on-hand, on-order, or in-transit source as dead ends, and formats the updated report.",
+        "impact": "Turns a static backorder list into an action-ready document that immediately shows which parts can be resolved and which are true dead ends requiring escalation.",
         "dataLabel": "Records updated",
         "chips": [
-          "Enriched Backorder List",
-          "Dead-End Flags",
-          "Source Status",
-          "Priority Tier",
-          "Part Count by Status"
+          "Enriched statuses",
+          "Dead-end flags",
+          "Updated report rows",
+          "Source availability",
+          "Backorder lines",
+          "Resolution path"
         ]
       },
       {
         "platform": "Gmail",
         "role": "Email",
-        "action": "Generates and sends draft customer communications for affected backorder lines \u2014 tailored by status (delayed, in transit, no source) \u2014 directly from the enriched report.",
-        "impact": "Eliminates the manual drafting of individual customer update emails, ensuring every affected customer gets a timely, accurate message without additional headcount.",
+        "action": "Generates and sends draft customer communications for affected backorder lines, tailored to the specific status of each part (delayed, in transit, no source available).",
+        "impact": "Eliminates the manual effort of writing individual customer updates and ensures every impacted customer gets a timely, accurate message without anyone composing emails from scratch.",
         "dataLabel": "Email contains",
         "chips": [
-          "Customer Name",
-          "Part Number",
-          "Status Update",
-          "Expected Resolution",
-          "Dead-End Notice",
-          "Draft Flag"
+          "Customer draft",
+          "Part status",
+          "Expected resolution",
+          "Dead-end notice",
+          "Order reference",
+          "Personalized detail"
         ]
       }
     ],
     "Two Piece Rotor Catalog Builder": [
       {
-        "platform": "Web Scraper (Gyro Disc / Alcon / Brembo)",
+        "platform": "Gyro Disc + Alcon + Brembo",
         "role": "Web Scraper",
-        "action": "Scrapes the online catalogs of Gyro Disc, Alcon, and Brembo to extract make, model, and year fitment data for all available two-piece rotor products.",
-        "impact": "Builds a comprehensive competitive fitment reference in minutes that would take days to compile manually from three separate vendor sites.",
+        "action": "Scrapes the online catalogs of Gyro Disc, Alcon, and Brembo to extract all available two-piece rotor fitments by make, model, and year.",
+        "impact": "Builds a comprehensive competitive fitment reference in minutes instead of days of manual catalog browsing across three separate supplier sites.",
         "dataLabel": "Data collected",
         "chips": [
-          "Make / Model / Year",
-          "Part Numbers",
-          "Vendor Source",
-          "Rotor Specs",
-          "Fitment Data"
+          "Make/model/year",
+          "Part numbers",
+          "Supplier source",
+          "Rotor specs",
+          "Fitment data",
+          "Catalog entries"
         ]
       },
       {
-        "platform": "Internal Catalog (DFC)",
-        "role": "Inventory System",
-        "action": "Cross-references the scraped fitment data against DFC's existing parts catalog to identify which vehicles DFC already covers and where gaps exist.",
-        "impact": "Immediately reveals white-space opportunities for new product development without manual comparison across spreadsheets.",
-        "dataLabel": "Records updated",
+        "platform": "DFC Catalog",
+        "role": "Internal Catalog",
+        "action": "Cross-references the scraped fitment data against DFC's existing two-piece rotor inventory to identify matches, gaps, and opportunities by vehicle fitment.",
+        "impact": "Instantly highlights where DFC has coverage and where competitors are winning fitments DFC doesn't carry, turning raw catalog data into a strategic gap analysis.",
+        "dataLabel": "Cross-reference produced",
         "chips": [
-          "DFC Coverage Match",
-          "Uncovered Fitments",
-          "Competitive Overlap",
-          "Gap Count",
-          "Part Cross-Reference"
+          "DFC matches",
+          "Coverage gaps",
+          "Competitor-only fitments",
+          "Part overlap",
+          "Opportunity flags"
         ]
       },
       {
         "platform": "Gmail",
         "role": "Email",
-        "action": "Sends automated outreach emails to targeted customers to gather demand data on the uncovered fitments identified in the cross-reference.",
-        "impact": "Turns catalog gaps into active demand signals by collecting customer interest data at scale without requiring manual outreach by a sales rep.",
+        "action": "Sends automated outreach emails to customers to gather demand data on specific two-piece rotor fitments identified as gaps or high-opportunity vehicles.",
+        "impact": "Generates real demand signal from actual customers to validate catalog decisions before committing to inventory, replacing guesswork with data.",
         "dataLabel": "Email contains",
         "chips": [
-          "Fitment List",
-          "Demand Survey",
-          "Customer Segment",
-          "Vehicle Inquiry",
-          "Response Request"
+          "Fitment inquiry",
+          "Vehicle reference",
+          "Demand survey",
+          "Customer segment",
+          "Response request"
         ]
       },
       {
         "platform": "Google Sheets",
         "role": "Spreadsheet",
-        "action": "Compiles all scraped fitment data, DFC cross-reference results, and customer demand responses into one clean, formatted output sheet for Dino's review.",
-        "impact": "Delivers a single, decision-ready reference document that consolidates competitive coverage, internal gaps, and real customer demand in one place.",
+        "action": "Compiles all scraped catalog data, cross-reference results, and customer demand responses into a single formatted output sheet for Dino to review.",
+        "impact": "Delivers a single decision-ready document that consolidates weeks of manual catalog work and customer outreach into one clean, actionable reference.",
         "dataLabel": "Records updated",
         "chips": [
-          "Full Fitment Table",
-          "Coverage Status",
-          "Demand Responses",
-          "Gap Prioritization",
-          "Vendor Breakdown",
-          "Output for Dino"
+          "Fitment catalog",
+          "Coverage status",
+          "Demand data",
+          "Gap summary",
+          "Supplier breakdown",
+          "Formatted output"
         ]
       }
     ],
@@ -1846,45 +1880,46 @@
       {
         "platform": "Meta Ads",
         "role": "Ad Platform",
-        "action": "Scans all active Meta and TikTok ad creatives and copy fields \u2014 headlines, primary text, descriptions, and CTAs \u2014 for the presence of specific flagged phrases or terms.",
-        "impact": "Audits the entire active ad library in seconds rather than requiring a manual read-through of every live ad, making compliance and copy reviews scalable on demand.",
+        "action": "Pulls all active Meta and TikTok ad copy across campaigns, including headlines, body text, and CTA fields, for phrase-level scanning.",
+        "impact": "Gives instant visibility across the entire active ad library without manually opening each ad, ensuring no flagged phrase is missed regardless of campaign volume.",
         "dataLabel": "Data collected",
         "chips": [
-          "Ad Copy",
-          "Headline Text",
-          "Primary Text",
-          "CTA Copy",
-          "Ad ID",
-          "Platform Source"
+          "Ad copy",
+          "Headlines",
+          "Body text",
+          "CTA text",
+          "Campaign name",
+          "Ad ID"
         ]
       },
       {
         "platform": "Claude AI",
         "role": "AI Model",
-        "action": "Reviews the extracted ad copy against the specified phrase list, confirms true matches, and structures the findings into a clean flagged report with the exact ad, field, and matched copy for each hit.",
-        "impact": "Eliminates false positives from raw string matching and produces a precise, audit-ready report without manual verification.",
+        "action": "Scans all collected ad copy for specified phrases or patterns and produces a structured flagged list identifying the exact ad, field, and matched copy for each hit.",
+        "impact": "Eliminates the need to manually read through every active ad and surfaces only the exact matches that need attention, with full context included.",
         "dataLabel": "Analysis produced",
         "chips": [
-          "Flagged Phrase",
-          "Matched Ad ID",
-          "Field Location",
-          "Exact Copy Excerpt",
-          "Platform",
-          "Match Count"
+          "Flagged phrases",
+          "Ad ID",
+          "Matched field",
+          "Exact copy excerpt",
+          "Match count",
+          "Campaign reference"
         ]
       },
       {
         "platform": "Gmail",
         "role": "Email",
-        "action": "Emails the flagged report to the relevant stakeholder, listing every match with the ad ID, platform, field name, and the exact copy where the phrase was found.",
-        "impact": "Puts a complete, actionable compliance or investigation report in the right person's inbox on demand, with no manual digging required.",
+        "action": "Emails the flagged results as a structured report showing each match with the platform, ad, field name, and exact copy where the phrase was found.",
+        "impact": "Delivers an immediately actionable compliance or quality report to the right person without requiring platform access or manual search, enabling fast follow-up.",
         "dataLabel": "Email contains",
         "chips": [
-          "Flagged Ad List",
-          "Matched Phrases",
-          "Field References",
-          "Platform Breakdown",
-          "Total Match Count"
+          "Flagged ad list",
+          "Matched phrases",
+          "Field location",
+          "Ad copy excerpt",
+          "Platform source",
+          "Match count"
         ]
       }
     ],
@@ -1892,31 +1927,30 @@
       {
         "platform": "Meta + TikTok Ads",
         "role": "Ad Platform",
-        "action": "Feeds live and historical ad performance data \u2014 including spend, impressions, clicks, conversions, and creative details \u2014 from both Meta and TikTok into the chatbot context.",
-        "impact": "Gives the chatbot a real-time, cross-platform view of paid performance so answers are grounded in actual account data rather than general knowledge.",
+        "action": "Pulls live campaign data from Meta and TikTok including spend, impressions, clicks, conversions, CTR, and ad copy performance across all active paid channels.",
+        "impact": "Gives the chatbot real-time access to cross-platform paid performance data so responses are grounded in current numbers rather than static exports.",
         "dataLabel": "Data collected",
         "chips": [
-          "Ad Spend",
+          "Spend",
           "Impressions",
           "CTR",
           "Conversions",
-          "ROAS",
-          "Creative Name"
+          "Ad copy",
+          "Campaign name"
         ]
       },
       {
         "platform": "Claude AI",
         "role": "AI Model",
-        "action": "Accepts natural language questions about paid channel performance and returns data-driven answers, comparisons, trend analyses, or recommendations based on the live Meta and TikTok data.",
-        "impact": "Lets any team member get instant, specific answers about paid performance without pulling reports or waiting on an analyst, accelerating decisions across the marketing team.",
-        "dataLabel": "Analysis produced",
+        "action": "Interprets natural language questions about paid channel performance and responds with accurate, data-backed answers drawn from the live Meta and TikTok data.",
+        "impact": "Enables anyone on the team to get instant answers about paid performance without needing platform access or analyst support, reducing reporting lag.",
+        "dataLabel": "Response produced",
         "chips": [
-          "Performance Answer",
-          "Channel Comparison",
-          "Trend Insight",
-          "Spend Breakdown",
-          "Recommendation",
-          "Query Response"
+          "Performance summary",
+          "Campaign insights",
+          "Trend analysis",
+          "Spend breakdown",
+          "Optimization notes"
         ]
       }
     ],
@@ -1924,59 +1958,59 @@
       {
         "platform": "Gmail",
         "role": "Email",
-        "action": "Monitors the jobs@r1concepts.com inbox, detects incoming applications, and routes each email and any attached resume PDF into the workflow for processing.",
-        "impact": "Ensures zero applications are missed or left unactioned in a shared inbox, replacing the need for a human to triage every incoming submission.",
+        "action": "Monitors the jobs@r1concepts.com inbox, detects incoming applications, and routes each email and any attached resume PDF into the processing workflow.",
+        "impact": "Ensures every application is captured and processed automatically the moment it arrives, eliminating the risk of missed candidates or inbox backlog.",
         "dataLabel": "Data collected",
         "chips": [
-          "Applicant Email",
-          "Resume Attachment",
-          "Role Applied",
-          "Submission Timestamp",
-          "Sender Name"
+          "Applicant email",
+          "Resume attachment",
+          "Application date",
+          "Role applied",
+          "Sender info"
         ]
       },
       {
         "platform": "Google Drive",
         "role": "File Storage",
-        "action": "Saves each resume PDF to an organized folder structure in Drive, labeled by candidate name and applied role, before scoring begins.",
-        "impact": "Creates a permanent, searchable file archive of every applicant automatically, eliminating manual PDF downloads and folder management.",
+        "action": "Saves each resume PDF to an organized folder in Drive, labeled by candidate name and date, for structured record-keeping and easy retrieval.",
+        "impact": "Creates a clean, searchable archive of all applicants without anyone manually saving or organizing files, keeping candidate records consistent and accessible.",
         "dataLabel": "Files stored",
         "chips": [
-          "PDF Resume",
-          "Candidate Name",
-          "Role Folder",
-          "File Timestamp",
-          "Drive Link"
+          "Resume PDF",
+          "Candidate name",
+          "File date",
+          "Folder path",
+          "Role tag"
         ]
       },
       {
         "platform": "Claude AI",
         "role": "AI Model",
-        "action": "Scores each resume against the requirements of the matching open role, produces a hire/deny/pause decision with reasoning, and drafts appropriate auto-reply copy for denied or no-resume candidates.",
-        "impact": "Cuts recruiter screening time dramatically by delivering a scored, reasoned candidate assessment and a ready-to-send reply for every application without human review of the initial pass.",
+        "action": "Reads each resume and scores the candidate against the relevant open role criteria, then determines the appropriate disposition: advance, deny, or flag as pending due to a paused role.",
+        "impact": "Cuts hours of initial resume screening to seconds per applicant and applies consistent evaluation criteria across every candidate, reducing reviewer bias and bottlenecks.",
         "dataLabel": "Analysis produced",
         "chips": [
-          "Fit Score",
-          "Decision (Hire/Deny/Pause)",
-          "Scoring Rationale",
-          "Auto-Reply Draft",
-          "Role Match",
-          "Missing Resume Flag"
+          "Candidate score",
+          "Role match",
+          "Disposition decision",
+          "Screening notes",
+          "Paused flag",
+          "Denial reason"
         ]
       },
       {
         "platform": "Google Sheets",
         "role": "Spreadsheet",
-        "action": "Logs every applicant's name, role, score, decision, Drive link, and reply status to a master dashboard, with paused-role candidates automatically routed to a dedicated Pending tab.",
-        "impact": "Gives recruiters a live, structured view of the entire applicant pipeline in one place \u2014 eliminating manual tracking and making it easy to revisit paused candidates when roles reopen.",
+        "action": "Logs every applicant with their score, disposition, role, and timestamp to a master dashboard, and routes paused-role candidates to a dedicated Pending tab for future review.",
+        "impact": "Gives hiring managers a real-time, centralized view of all applicants and decisions without digging through email, and ensures paused candidates are never lost or forgotten.",
         "dataLabel": "Records updated",
         "chips": [
-          "Applicant Name",
-          "Role",
-          "Fit Score",
-          "Decision",
-          "Resume Link",
-          "Pending Tab Flag"
+          "Applicant log",
+          "Score",
+          "Disposition",
+          "Role matched",
+          "Pending tab",
+          "Timestamp"
         ]
       }
     ]
@@ -2126,17 +2160,7 @@
           20
         ]
       },
-      "Emails Sent (Email 1)": {
-        "value": "37",
-        "total": "37",
-        "delta": null,
-        "history": [
-          33,
-          29,
-          20
-        ]
-      },
-      "Unique Opens (Email 1)": {
+      "Email 1 Opened": {
         "value": "33",
         "total": "33",
         "delta": null,
@@ -2146,7 +2170,7 @@
           18
         ]
       },
-      "Unique Clicks (Email 1)": {
+      "Email 1 Clicked": {
         "value": "18",
         "total": "18",
         "delta": null,
@@ -2156,41 +2180,33 @@
           4
         ]
       },
+      "Email 2 Clicked": {
+        "value": "7",
+        "total": "7",
+        "delta": null,
+        "history": [
+          3,
+          2,
+          3
+        ]
+      },
       "Email 3 Sent": {
         "value": "22",
         "total": "22",
         "delta": null,
         "history": null
       },
-      "Total Submissions (Apr 2026+)": {
-        "value": "10",
-        "total": "10",
+      "April 2026 Cycle Response Rate": {
+        "value": "12.10%",
+        "total": "12.10%",
         "delta": null,
-        "history": [
-          5,
-          2,
-          3
-        ]
+        "history": null
       },
-      "Eligible Vendor Submissions (Apr 2026+)": {
-        "value": "9",
-        "total": "9",
+      "May 2026 Cycle Response Rate": {
+        "value": "17.20%",
+        "total": "17.20%",
         "delta": null,
-        "history": [
-          4,
-          2,
-          3
-        ]
-      },
-      "Excluded Vendor Submissions (Apr 2026+)": {
-        "value": "1",
-        "total": "1",
-        "delta": null,
-        "history": [
-          1,
-          0,
-          0
-        ]
+        "history": null
       },
       "_table": {
         "title": "All Submissions",
@@ -2485,31 +2501,41 @@
         "value": "21,200",
         "total": null,
         "delta": "N/A",
-        "history": null
+        "history": [
+          "21200"
+        ]
       },
       "Clicks": {
         "value": "81",
         "total": null,
         "delta": "N/A",
-        "history": null
+        "history": [
+          "81"
+        ]
       },
       "Avg Position": {
         "value": "8.3",
         "total": "8.3",
         "delta": null,
-        "history": null
+        "history": [
+          "8.3"
+        ]
       },
       "CTR": {
         "value": "0.40%",
         "total": "0.40%",
         "delta": null,
-        "history": null
+        "history": [
+          "0.40%"
+        ]
       },
       "Blog Sessions": {
         "value": "518",
         "total": null,
         "delta": "N/A",
-        "history": null
+        "history": [
+          "518"
+        ]
       },
       "Hours Saved (YTD)": {
         "value": "52",
@@ -2928,8 +2954,8 @@
     },
     "Amazon Flyer -> Meta Audience Sync": {
       "# Of People Added to Audience": {
-        "value": "599",
-        "total": null,
+        "value": "610",
+        "total": "2,748",
         "delta": null,
         "history": [
           150,
@@ -2939,12 +2965,12 @@
           409,
           505,
           559,
-          599
+          610
         ]
       },
       "Time Saved (Hrs)": {
-        "value": "3",
-        "total": null,
+        "value": "0",
+        "total": "3",
         "delta": null,
         "history": [
           3,
@@ -3148,7 +3174,7 @@
             "May 2026",
             "0.57",
             "0.68",
-            "114.20",
+            "114.2",
             "29,078",
             "167",
             "0",
@@ -3172,7 +3198,7 @@
             "0",
             "0.79",
             "0.61",
-            "52.20",
+            "52.2",
             "10,698",
             "85",
             "0"
@@ -3182,7 +3208,7 @@
             "1853519258652817",
             "Track Car",
             "May 2026",
-            "0.50",
+            "0.5",
             "0.89",
             "67.05",
             "14,943",
@@ -3472,7 +3498,7 @@
             "June 2026",
             "0.49",
             "1.12",
-            "142.20",
+            "142.2",
             "26,184",
             "127",
             "0",
@@ -3489,7 +3515,7 @@
             "westing Test",
             "June 2026",
             "0.48",
-            "1.70",
+            "1.7",
             "86.57",
             "10,594",
             "51",
@@ -3622,7 +3648,7 @@
             "60",
             "1.0033",
             "7.3778",
-            "66.40",
+            "66.4",
             "897",
             "9",
             "3"
@@ -3778,7 +3804,7 @@
             "November 2026",
             "4.2281",
             "0.2316",
-            "156.10",
+            "156.1",
             "15,941",
             "674",
             "400",
@@ -3901,11 +3927,11 @@
           ],
           [
             "Dec 2026",
-            "3",
+            "4",
             "1",
-            "2",
+            "3",
             "0",
-            "3"
+            "4"
           ]
         ]
       }
@@ -3976,8 +4002,8 @@
         ]
       },
       "# Of Reports Created": {
-        "value": "2",
-        "total": "2",
+        "value": "3",
+        "total": "3",
         "delta": null,
         "history": [
           51,
@@ -3988,7 +4014,7 @@
           4,
           5,
           4,
-          2
+          3
         ]
       }
     },
@@ -4087,7 +4113,7 @@
           0
         ]
       },
-      "Qualified Pass-through Rate": {
+      "Qualified Pass-through Rate %": {
         "value": "0.00%",
         "total": "0.00%",
         "delta": null,
@@ -4101,7 +4127,7 @@
           0
         ]
       },
-      "Needs-Review Pass-through Rate": {
+      "Needs-Review Pass-through Rate %": {
         "value": "0.00%",
         "total": "0.00%",
         "delta": null,
@@ -4201,7 +4227,7 @@
     },
     {
       "period": "Dec",
-      "hours": 436.9
+      "hours": 454.9
     }
   ],
   "time_saved_per_agent": {
@@ -4215,21 +4241,21 @@
     "Resume Bot": 2.3,
     "Email Marketing Agent": 22.0,
     "DFC Email Marketing Agent": 22.0,
-    "R1 Support Agent": 20.0,
+    "R1 Support Agent": 30.0,
     "Customer Issues Analyzer": 5.0,
-    "DFC Sales Active Customer Alerts": 8.0,
-    "Creator Discovery Tool": 15.0,
-    "Creator Qualifier": 12.0,
-    "Creator Outreach": 18.0,
+    "DFC Sales Active Customer Alerts": 12.0,
+    "Creator Discovery Tool": 18.0,
+    "Creator Qualifier": 14.0,
+    "Creator Outreach": 16.0,
     "Creator Reponse": 20.0,
     "Must Have Monday Email Automation": 10.0,
-    "First to Market Email Automation": 10.0,
+    "First to Market Email Automation": 8.0,
     "Marketing Deck Automation": 8.0,
     "DFC Load Sheet Generator": 6.0,
     "MHM Attentive SMS Automation": 6.0,
     "Super Session Saturday Automation": 8.0,
-    "Friction Friday Automation": 12.0,
-    "R1 AI Ticketing Automation": 10.0,
+    "Friction Friday Automation": 10.0,
+    "R1 AI Ticketing Automation": 15.0,
     "Don Carrier Outreach": 7.0,
     "Weekly Checkup Bot": 6.0,
     "Agent Tracker Agent": 4.0,
@@ -4237,5 +4263,5 @@
     "Agent Tracker Agent V2": 3.0,
     "Paid Channel Chat bot": 4.0
   },
-  "summary": "Our AI automation pipeline continues to grow steadily, with 56 total agents now tracked \u2014 31 completed, 8 in progress, and 17 planned. No new agents were added to the pipeline this week, and no agents changed stages, so the overall structure remains consistent with last week's update. The team's focus remains on advancing the 8 in-progress agents, including the R1 Customer Agent, DFC Site Visit Automated Emails, and the DFC New Arrival Guide, all of which are moving toward completion. With over half the pipeline already live and running, we're in a strong position as we continue building out the remaining planned agents!"
+  "summary": "The pipeline is in strong shape this week, with 56 total agents across the program \u2014 31 completed, 8 in progress, and 17 in planned stages. No new agents were added this week, and no agents changed stages, so the pipeline remains steady heading into the next cycle. The team's completed agents continue running autonomously across email marketing, SEO, paid media, creator outreach, support ticketing, and more, delivering consistent value in the background. With 8 agents actively in development and 17 queued up, there's plenty of momentum building for the weeks ahead \u2014 great work to everyone keeping this program moving forward!"
 }
